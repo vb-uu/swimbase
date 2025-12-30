@@ -1,4 +1,4 @@
-@extends('layouts.dashboard')
+@extends('layouts.layout')
 
 @section('content')
 {{-- Tambahkan CSS Select2 agar dropdown terlihat bagus --}}
@@ -39,8 +39,8 @@
     {{-- Form Container --}}
     <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden max-w-3xl">
         
-        {{-- Action mengarah ke route 'athlete.store' --}}
-        <form action="{{ route('athlete.store') }}" method="POST">
+        {{-- Action mengarah ke route 'club.athlete.store' --}}
+        <form action="{{ route('club.athlete.store') }}" method="POST">
             @csrf
 
             <div class="p-8 space-y-6">
@@ -62,6 +62,29 @@
                     @enderror
                 </div>
 
+                {{-- Input: Jenis Kelamin --}}
+                <div class="space-y-2">
+                    <label for="gender" class="text-sm font-semibold text-gray-700">Jenis Kelamin</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none z-10">
+                            <i class="fas fa-venus-mars text-gray-400"></i>
+                        </div>
+                        <select name="gender" id="gender" 
+                                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition-all text-gray-600 bg-white appearance-none cursor-pointer"
+                                required>
+                            <option value="" disabled selected>Pilih Jenis Kelamin</option>
+                            <option value="male" {{ old('gender') == 'male' ? 'selected' : '' }}>Laki-laki (Putra)</option>
+                            <option value="female" {{ old('gender') == 'female' ? 'selected' : '' }}>Perempuan (Putri)</option>
+                        </select>
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                            <i class="fas fa-chevron-down text-gray-400 text-xs"></i>
+                        </div>
+                    </div>
+                    @error('gender')
+                        <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
                 {{-- Grid untuk Tempat & Tanggal Lahir --}}
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     
@@ -75,28 +98,32 @@
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none z-20">
                                     <i class="fas fa-map text-gray-400"></i>
                                 </div>
-                                <select id="select_provinsi" class="w-full pl-10">
+                                <select id="select_provinsi" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition-all text-gray-600 bg-white appearance-none cursor-pointer">
                                     <option value="">Pilih Provinsi...</option>
                                 </select>
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-chevron-down text-gray-400 text-xs"></i>
+                                </div>
                             </div>
                         </div>
 
                         {{-- 2. Input Kota/Kabupaten (Ini yang dikirim ke DB) --}}
                         <div class="space-y-2">
-                            <label for="birth_place" class="text-sm font-semibold text-gray-700">Kabupaten/Kota (Tempat Lahir)</label>
+                            <label for="place_of_birth" class="text-sm font-semibold text-gray-700">Kabupaten/Kota (Tempat Lahir)</label>
                             <div class="relative">
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none z-20">
                                     <i class="fas fa-map-marker-alt text-gray-400"></i>
                                 </div>
                                 
-                                {{-- PERBAIKAN: Name diubah jadi "birth_place" --}}
-                                <select name="birth_place" id="select_kota" class="w-full pl-10" disabled>
+                                <select name="place_of_birth" id="select_kota" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition-all text-gray-600 bg-white appearance-none cursor-pointer" required>
                                     <option value="">Pilih Provinsi Terlebih Dahulu</option>
                                 </select>
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-chevron-down text-gray-400 text-xs"></i>
+                                </div>
                             </div>
                             
-                            {{-- Error Message disesuaikan --}}
-                            @error('birth_place')
+                            @error('place_of_birth')
                                 <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
                             @enderror
                         </div>
@@ -106,62 +133,20 @@
                     {{-- Input: Tanggal Lahir --}}
                     <div class="space-y-2">
                         <label for="birth_date" class="text-sm font-semibold text-gray-700">Tanggal Lahir</label>
-                        {{-- Spacer biar sejajar dengan input kota yang agak turun --}}
-                        <div class="h-[74px] md:block hidden"></div> 
-                        
-                        <div class="relative -mt-[74px] md:mt-0">
+                        <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                 <i class="fas fa-calendar-alt text-gray-400"></i>
                             </div>
                             <input type="date" name="birth_date" id="birth_date" 
                                    class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition-all text-gray-600"
-                                   value="{{ old('birth_date') }}">
+                                   value="{{ old('birth_date') }}" required>
                         </div>
                         @error('birth_date')
                             <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
                         @enderror
                     </div>
                 </div>
-
-                {{-- Input: Spesialisasi / Gaya Utama --}}
-                <div class="space-y-2">
-                    <label for="swimming_category" class="text-sm font-semibold text-gray-700">Spesialisasi / Gaya Utama</label>
-                    <div class="relative">
-                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                            <i class="fas fa-swimmer text-gray-400"></i>
-                        </div>
                         
-                        {{-- PERBAIKAN: Name diubah jadi "swimming_category" --}}
-                        <select name="swimming_category" id="swimming_category" 
-                                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition-all text-gray-600 bg-white appearance-none cursor-pointer">
-                            <option value="" disabled selected>Pilih Gaya Utama Atlet</option>
-                            
-                            <optgroup label="Gaya Utama (Strokes)">
-                                <option value="Gaya Bebas (Freestyle)" {{ old('swimming_category') == 'Gaya Bebas (Freestyle)' ? 'selected' : '' }}>Gaya Bebas (Freestyle)</option>
-                                <option value="Gaya Dada (Breaststroke)" {{ old('swimming_category') == 'Gaya Dada (Breaststroke)' ? 'selected' : '' }}>Gaya Dada (Breaststroke)</option>
-                                <option value="Gaya Punggung (Backstroke)" {{ old('swimming_category') == 'Gaya Punggung (Backstroke)' ? 'selected' : '' }}>Gaya Punggung (Backstroke)</option>
-                                <option value="Gaya Kupu-kupu (Butterfly)" {{ old('swimming_category') == 'Gaya Kupu-kupu (Butterfly)' ? 'selected' : '' }}>Gaya Kupu-kupu (Butterfly)</option>
-                                <option value="Gaya Ganti (Medley)" {{ old('swimming_category') == 'Gaya Ganti (Medley)' ? 'selected' : '' }}>Gaya Ganti (Individual Medley)</option>
-                            </optgroup>
-
-                            <optgroup label="Spesialisasi Jarak">
-                                <option value="Sprinter (Jarak Pendek)" {{ old('swimming_category') == 'Sprinter (Jarak Pendek)' ? 'selected' : '' }}>Sprinter (Jarak Pendek)</option>
-                                <option value="Distance (Jarak Jauh)" {{ old('swimming_category') == 'Distance (Jarak Jauh)' ? 'selected' : '' }}>Distance (Jarak Jauh)</option>
-                            </optgroup>
-
-                            <optgroup label="Lainnya">
-                                <option value="Pemula / Fun Swim" {{ old('swimming_category') == 'Pemula / Fun Swim' ? 'selected' : '' }}>Pemula / Fun Swim</option>
-                            </optgroup>
-                        </select>
-                        
-                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-                            <i class="fas fa-chevron-down text-gray-400 text-xs"></i>
-                        </div>
-                    </div>
-                    @error('swimming_category')
-                        <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
-                    @enderror
-                </div>
 
             </div>
 
@@ -182,7 +167,7 @@
     </div>
 </div>
 
-{{-- SCRIPT UNTUK LOAD API & SELECT2 --}}
+{{-- SCRIPT UNTUK LOAD API WILAYAH --}}
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
@@ -204,9 +189,9 @@
             .then(provinces => {
                 let options = '<option value="">Pilih Provinsi...</option>';
                 provinces.forEach(province => {
-                    options += `<option value="${province.id}">${province.name}</option>`;
+                    options += `<option value="${province.id}" data-id="${province.id}">${province.name}</option>`;
                 });
-                $('#select_provinsi').html(options);
+                $('#select_provinsi').html(options).trigger('change');
             });
 
         // 3. Ketika Provinsi Dipilih -> Ambil Kota
@@ -214,7 +199,7 @@
             let provinceId = $(this).val();
             let kotaSelect = $('#select_kota');
 
-            // Reset & Disable dulu
+            // Reset
             kotaSelect.html('<option value="">Memuat Kota...</option>').prop('disabled', true);
 
             if (provinceId) {
@@ -223,16 +208,17 @@
                     .then(regencies => {
                         let options = '<option value="">Pilih Kabupaten/Kota...</option>';
                         regencies.forEach(regency => {
-                            // Value kita set NAMANYA agar masuk ke DB sebagai teks (birth_place)
+                            // Value adalah nama kota yang akan disimpan ke DB
                             options += `<option value="${regency.name}">${regency.name}</option>`;
                         });
-                        kotaSelect.html(options).prop('disabled', false);
-                        
-                        // Re-init Select2 biar datanya ke-refresh
-                        kotaSelect.select2({ placeholder: "Cari Kabupaten/Kota..." });
+                        kotaSelect.html(options).prop('disabled', false).trigger('change.select2');
+                    })
+                    .catch(err => {
+                        console.error('Error loading cities:', err);
+                        kotaSelect.html('<option value="">Error memuat kota</option>').prop('disabled', true);
                     });
             } else {
-                kotaSelect.html('<option value="">Pilih Provinsi Dulu</option>');
+                kotaSelect.html('<option value="">Pilih Provinsi Dulu</option>').prop('disabled', true);
             }
         });
     });

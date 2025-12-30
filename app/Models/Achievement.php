@@ -17,9 +17,9 @@ class Achievement extends Model
         'event_id',
         'category_id',
         'medal',
-        'position',      // Rank
-        'record_value',  // Result
-        'fina_point',    // FP
+        'position',     
+        'record_value',  
+        'fina_point',
         'date',
         'created_by',
         'notes',

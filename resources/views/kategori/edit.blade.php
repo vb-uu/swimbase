@@ -97,7 +97,7 @@
             <div class="card">
                 <h2>Edit Kategori</h2>
                 <!-- No, Kode, Nama Kategori, Batas Umur, Gender -->
-                <form action="#" method="POST">
+                <form action="{{ route('kategori.update', $kategori->id) }}" method="POST">
                     @csrf
                     @method('PUT')
 

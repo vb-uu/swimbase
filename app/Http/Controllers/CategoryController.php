@@ -4,17 +4,25 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\Category; // Model Baru
+use App\Models\Category;
 
 class CategoryController extends Controller
 {
     /**
-     * Menampilkan semua kategori
+     * Menampilkan daftar kategori (Halaman Manajemen)
      */
     public function index()
     {
-        // Mengembalikan JSON (Cocok untuk API atau Select2)
-        return response()->json(Category::orderBy('name')->get());
+        $kategories = Category::orderBy('nama_kategori')->get();
+        return view('kategori.manajemen', compact('kategories'));
+    }
+
+    /**
+     * Menampilkan form create kategori
+     */
+    public function create()
+    {
+        return view('kategori.create');
     }
 
     /**
@@ -23,23 +31,25 @@ class CategoryController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name'        => 'required|string|max:255',
-            // Pastikan nama tabel di database adalah 'categories'
-            'slug'        => 'required|string|unique:categories,slug', 
-            'description' => 'nullable|string'
+            'kode'           => 'required|string|max:255|unique:categories,kode',
+            'nama_kategori'  => 'required|string|max:255',
+            'batas_umur'     => 'required|string|max:255',
+            'gender'         => 'required|string|in:Putra,Putri,Campuran'
         ]);
 
-        $category = Category::create($validated);
+        Category::create($validated);
         
-        return response()->json($category, 201);
+        return redirect()->route('kategori.index')
+                        ->with('success', 'Kategori berhasil ditambahkan');
     }
 
     /**
-     * Menampilkan detail kategori
+     * Menampilkan form edit kategori
      */
-    public function show($id)
+    public function edit($id)
     {
-        return response()->json(Category::findOrFail($id));
+        $kategori = Category::findOrFail($id);
+        return view('kategori.edit', compact('kategori'));
     }
 
     /**
@@ -47,18 +57,28 @@ class CategoryController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $category = Category::findOrFail($id);
+        $kategori = Category::findOrFail($id);
 
         $validated = $request->validate([
-            'name'        => 'sometimes|required|string|max:255',
-            // Validasi unique ignore ID saat ini agar tidak error saat update diri sendiri
-            'slug'        => "sometimes|required|string|unique:categories,slug,$id",
-            'description' => 'nullable|string'
+            'kode'           => "required|string|max:255|unique:categories,kode,$id",
+            'nama_kategori'  => 'required|string|max:255',
+            'batas_umur'     => 'required|string|max:255',
+            'gender'         => 'required|string|in:Putra,Putri,Campuran'
         ]);
 
-        $category->update($validated);
+        $kategori->update($validated);
 
-        return response()->json($category);
+        return redirect()->route('kategori.index')
+                        ->with('success', 'Kategori berhasil diperbarui');
+    }
+
+    /**
+     * Menampilkan halaman konfirmasi hapus kategori
+     */
+    public function delete($id)
+    {
+        $kategori = Category::findOrFail($id);
+        return view('kategori.delete', compact('kategori'));
     }
 
     /**
@@ -68,6 +88,7 @@ class CategoryController extends Controller
     {
         Category::findOrFail($id)->delete();
         
-        return response()->json(['deleted' => true, 'message' => 'Category deleted successfully']);
+        return redirect()->route('kategori.index')
+                        ->with('success', 'Kategori berhasil dihapus');
     }
 }

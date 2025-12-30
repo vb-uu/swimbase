@@ -8,17 +8,22 @@ return new class extends Migration
 {
     public function up(): void
     {
-        // Pastikan nama tabelnya 'athletes' (jamak, bahasa Inggris)
+        // Pastikan nama tabelnya 'athletes'
         Schema::create('athletes', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->date('birth_date');           // Dulu: tanggal_lahir / date_of_birth
-            $table->string('gender');             // <--- INI YANG HILANG (Dulu: jenis_kelamin)
-            $table->string('place_of_birth')->nullable(); // Dulu: tempat_lahir
+            $table->date('birth_date');
+            $table->string('gender');
+            $table->string('place_of_birth')->nullable();
             
-            // Foreign Key ke tabel Clubs
-            $table->foreignId('club_id')->constrained('clubs')->onDelete('cascade');
-            
+            // Foreign Key ke tabel Clubs (nullable)
+            $table->unsignedBigInteger('club_id')->nullable();
+            $table->foreign('club_id')->references('id')->on('clubs')->onDelete('set null');
+
+            // Foreign Key ke tabel Institutions (nullable)
+            $table->unsignedBigInteger('institution_id')->nullable();
+            $table->foreign('institution_id')->references('id')->on('institutions')->onDelete('set null');
+
             $table->timestamps();
         });
     }

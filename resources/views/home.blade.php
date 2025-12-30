@@ -11,6 +11,8 @@
     /* GLOBAL FONT SETTING */
     body {
         font-family: 'Poppins', sans-serif !important;
+        background-color: #0f172a !important;
+        color: white !important;
     }
 
     /* 1. HERO SECTION (DIPERKECIL & DIPERBAIKI) */
@@ -289,13 +291,13 @@
     <div class="hero-content">
         <h1 class="hero-title">Swim Base <span class="hero-highlight">ID</span></h1>
         <p class="hero-subtitle">
-            Platform manajemen kompetisi renang #1. <br> Pantau hasil lomba, data atlet, dan statistik secara real-time.
+            Platform manajemen kompetisi renang. <br> Pantau hasil lomba, data atlet, dan statistik secara real-time.
         </p>
         <div class="hero-buttons">
             <a href="{{ route('events.list') }}" class="btn-hero btn-primary">
                 <i class="fas fa-calendar-alt"></i> Lihat Event
             </a>
-            <a href="{{ route('athletes.index') }}" class="btn-hero btn-outline">
+            <a href="{{ route('atlet') }}" class="btn-hero btn-outline">
                 <i class="fas fa-users"></i> Data Atlet
             </a>
         </div>

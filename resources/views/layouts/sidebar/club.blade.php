@@ -36,7 +36,7 @@
         </p>
 
         {{-- DASHBOARD --}}
-        <a href="{{ route('dashboard.club') }}"
+        <a href="{{ route('home') }}"
            class="flex items-center px-4 py-3 text-sm rounded-xl group transition-all 
            {{ request()->routeIs('dashboard_club') 
                 ? 'bg-red-50 text-red-700 font-semibold shadow-sm ring-1 ring-red-100' 
@@ -47,14 +47,13 @@
         </a>
 
         {{-- PROFIL KLUB --}}
-        {{-- Pastikan nama route di web.php adalah 'profil.index' --}}
-        <a href="{{ route('profil.index') }}"
+        <a href="{{ route('club.dashboard') }}"
            class="flex items-center px-4 py-3 text-sm rounded-xl group transition-all 
-           {{ request()->routeIs('profil.index') 
+           {{ request()->routeIs('club.profile') 
                 ? 'bg-red-50 text-red-700 font-semibold shadow-sm ring-1 ring-red-100' 
                 : 'font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
             <i class="fas fa-user-circle w-6 text-center 
-            {{ request()->routeIs('profil.index') ? 'text-red-600' : 'text-gray-400 group-hover:text-red-500' }}"></i>
+            {{ request()->routeIs('club.profile') ? 'text-red-600' : 'text-gray-400 group-hover:text-red-500' }}"></i>
             Profil Klub
         </a>
 
@@ -63,13 +62,13 @@
         </p>
 
         {{-- DATA ATLET --}}
-        <a href="{{ route('atlet.index') }}"
+        <a href="{{ route('club.athlete.index') }}"
            class="flex items-center px-4 py-3 text-sm rounded-xl group transition-all 
-           {{ request()->routeIs('atlet*') 
+           {{ request()->routeIs('club.athlete.*') 
                 ? 'bg-red-50 text-red-700 font-semibold shadow-sm ring-1 ring-red-100' 
                 : 'font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
             <i class="fas fa-swimmer w-6 text-center 
-            {{ request()->routeIs('atlet*') ? 'text-red-600' : 'text-gray-400 group-hover:text-red-500' }}"></i>
+            {{ request()->routeIs('club.athlete.*') ? 'text-red-600' : 'text-gray-400 group-hover:text-red-500' }}"></i>
             Data Atlet
         </a>
 

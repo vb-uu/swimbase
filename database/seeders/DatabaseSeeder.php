@@ -9,6 +9,7 @@ use Database\Seeders\SuperAdminSeeder;
 use Database\Seeders\AdminSeeder;
 use Database\Seeders\ClubSeeder;
 use Database\Seeders\InstitutionSeeder;
+use Database\Seeders\MeetRankSeeder;
 
 class DatabaseSeeder extends Seeder
 {
@@ -25,6 +26,7 @@ class DatabaseSeeder extends Seeder
             AdminSeeder::class,
             ClubSeeder::class,
             InstitutionSeeder::class,
+            MeetRankSeeder::class,
         ]);
     }
 }

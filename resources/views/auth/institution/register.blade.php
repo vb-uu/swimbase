@@ -85,7 +85,7 @@
         <div class="login-box">
             <h2>Register Institusi</h2>
 
-            <form action="{{ route('institution.register.process') }}" method="POST">
+            <form action="{{ route('institution.register') }}" method="POST">
                 @csrf
 
                 <div class="form-row full">

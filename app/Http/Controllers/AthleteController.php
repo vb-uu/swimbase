@@ -12,18 +12,69 @@ class AthleteController extends Controller
     // MENAMPILKAN DAFTAR ATLET
     public function index()
     {
-        // Pastikan guard 'club' sudah diatur di config/auth.php
-        $clubId = Auth::guard('club')->id();
+        // Cek guard mana yang sedang login
+        // cek config/auth.php untuk memastikan nama guardnya
+        // Club
+        if (Auth::guard('club')->check()) {
 
-        // Ambil data atlet milik klub tersebut
-        $athletes = Athlete::where('club_id', $clubId)
-                            ->orderBy('name') // sorting berdasarkan nama
-                            ->get();
-        
+            $athletes = Athlete::where('club_id', Auth::guard('club')->id())
+                                ->orderBy('name')
+                                ->get();
+
+    }   elseif (Auth::guard('institution')->check()) {
+
+            $athletes = Athlete::where('institution_id', Auth::guard('institution')->id())
+                                ->orderBy('name')
+                                ->get();
+
+    }   else {
+            abort(403);
+    }
+
+        // Hitung total atlet
         $total_athletes = $athletes->count();
 
-        // Pastikan nama folder view juga sudah di-rename jadi 'athlete'
-        return view('athlete.index', compact('total_athletes', 'athletes'));
+    return view('athlete.index', compact('athletes', 'total_athletes'));
+}
+
+    // MENAMPILKAN DAFTAR ATLET PUBLIK (Halaman altlet.blade.php)
+    public function publicList(Request $request)
+    {
+        $query = Athlete::with(['club', 'institutions']); // Eager load club dan institutions (many-to-many)
+
+        // Filter berdasarkan search
+        if ($request->filled('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+
+        // Filter berdasarkan gender
+        if ($request->filled('gender')) {
+            $query->where('gender', $request->gender);
+        }
+
+        // Filter berdasarkan club
+        if ($request->filled('club')) {
+            $query->where('club_id', $request->club);
+        }
+
+        // Filter berdasarkan institution
+        if ($request->filled('institution')) {
+            $query->whereHas('institutions', function ($q) use ($request) {
+                $q->where('institution_id', $request->institution);
+            });
+        }
+
+        $athletes = $query->orderBy('name')->get();
+
+        // Statistik
+        $total_athletes = Athlete::count();
+        $total_clubs = \App\Models\club::count();
+        $total_male = Athlete::where('gender', 'male')->count();
+        $total_female = Athlete::where('gender', 'female')->count();
+        $clubs = \App\Models\club::all();
+        $institutions = \App\Models\Institution::all();
+
+        return view('altlet', compact('athletes', 'total_athletes', 'total_clubs', 'total_male', 'total_female', 'clubs', 'institutions'));
     }
 
     // FORM TAMBAH ATLET
@@ -34,50 +85,74 @@ class AthleteController extends Controller
 
     // PROSES SIMPAN ATLET BARU
     public function store(Request $request)
-    {
-        // Validasi Input (Sesuaikan name di form HTML nanti)
-        $request->validate([
-            'name'              => 'required|string|max:255',
-            'birth_place'       => 'nullable|string|max:255', // Dulu: tempat_lahir
-            'birth_date'        => 'required|date',
-            'swimming_category' => 'required|string' // Dulu: cabang_olahraga/kategori_renang
-        ]);
+{
+    $validated = $request->validate([
+        'name'           => 'required|string|max:255',
+        'gender'         => 'required|in:male,female',
+        'place_of_birth' => 'required|string|max:255',
+        'birth_date'     => 'required|date|before:today',
+    ]);
 
-        // Simpan ke Database
-        Athlete::create([
-            'club_id'           => Auth::guard('club')->id(),
-            'name'              => $request->name,
-            'birth_place'       => $request->birth_place,
-            'birth_date'        => $request->birth_date,
-            'swimming_category' => $request->swimming_category
-        ]);
-
-        return redirect()->route('athlete.index')
-                         ->with('success', 'Athlete added successfully (Atlet berhasil ditambahkan)');
+    // CLUB login
+    if (Auth::guard('club')->check()) {
+        $validated['club_id'] = Auth::guard('club')->id();
+        $validated['institution_id'] = null;
     }
+    // INSTITUTION login
+    elseif (Auth::guard('institution')->check()) {
+        $validated['institution_id'] = Auth::guard('institution')->id();
+        $validated['club_id'] = null;
+    }
+    else {
+        abort(403);
+    }
+
+    Athlete::create($validated);
+
+    return redirect()
+        ->route('athlete.index')
+        ->with('success', 'Atlet berhasil ditambahkan!');
+}
+
 
     // FORM EDIT (Hanya Tampilan)
     public function edit($id)
-    {
-        $athlete = Athlete::findOrFail($id);
-        
-        // Pastikan data ini milik klub yang sedang login (Security Check)
-        if ($athlete->club_id != Auth::guard('club')->id()) {
+{
+    $athlete = Athlete::findOrFail($id);
+
+    // CLUB login
+    if (Auth::guard('club')->check()) {
+
+        if ($athlete->club_id !== Auth::guard('club')->id()) {
             abort(403, 'Unauthorized action.');
         }
 
-        return view('athlete.edit', compact('athlete'));
     }
+    // INSTITUTION login
+    elseif (Auth::guard('institution')->check()) {
+
+        if ($athlete->institution_id !== Auth::guard('institution')->id()) {
+            abort(403, 'Unauthorized action.');
+        }
+
+    }
+    // Tidak login
+    else {
+        abort(403);
+    }
+
+    return view('athlete.edit', compact('athlete'));
+}
+
 
     // 1. PROSES PENGAJUAN UPDATE (Jika Club ingin edit data)
     public function submitUpdate(Request $request, $id)
     {
         // Validasi data baru yang ingin diajukan
         $validated = $request->validate([
-            'name'              => 'required|string',
-            'birth_place'       => 'required|string',
+            'name'              => 'required|string|max:255',
+            'place_of_birth'    => 'required|string|max:255',
             'birth_date'        => 'required|date',
-            'swimming_category' => 'required|string',
             'reason'            => 'required|string', // Alasan kenapa diubah
         ]);
 
@@ -103,33 +178,49 @@ class AthleteController extends Controller
                          ->with('success', 'Update request submitted. Waiting for Admin approval.');
     }
 
-    // 2. PROSES PENGAJUAN HAPUS
+    // 2. PROSES HAPUS ATLET
     public function submitDelete($id)
-    {
-        $clubId = Auth::guard('club')->id();
+{
+    $athlete = Athlete::findOrFail($id);
 
-        // Cek apakah sudah ada pengajuan hapus yang pending (biar gak spam)
-        $isPending = Submission::where('athlete_id', $id)
-                                ->where('club_id', $clubId)
-                                ->where('submission_type', 'delete')
-                                ->where('status', 'pending')
-                                ->exists();
+    // CLUB login
+    if (Auth::guard('club')->check()) {
 
-        if($isPending) {
-            return back()->with('error', 'Deletion request for this athlete is already pending.');
+        if ($athlete->club_id !== Auth::guard('club')->id()) {
+            abort(403, 'Unauthorized action.');
         }
 
-        // Buat pengajuan hapus
-        Submission::create([
-            'club_id'         => $clubId,
-            'athlete_id'      => $id,
-            'submission_type' => 'delete',
-            'new_data'        => null, // Hapus tidak butuh data baru
-            'reason'          => 'Request to delete by Club',
-            'status'          => 'pending',
-        ]);
-
-        return redirect()->route('athlete.index')
-                         ->with('success', 'Deletion request submitted to Admin.');
     }
+    // INSTITUTION login
+    elseif (Auth::guard('institution')->check()) {
+
+        if ($athlete->institution_id !== Auth::guard('institution')->id()) {
+            abort(403, 'Unauthorized action.');
+        }
+
+    }
+    // Tidak login
+    else {
+        abort(403);
+    }
+
+    try {
+        $athlete->delete();
+
+        return redirect()
+            ->route('athlete.index')
+            ->with('success', 'Atlet berhasil dihapus.');
+    } catch (\Exception $e) {
+
+        return back()
+            ->with('error', 'Gagal menghapus atlet. Silakan coba lagi.');
+    }
+}
+
+
+    // RESOURCE ROUTE: DELETE METHOD
+    public function destroy($id)
+{
+    return $this->submitDelete($id);
+}
 }

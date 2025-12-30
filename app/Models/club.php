@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory; // Tambahkan ini agar lebih lengkap
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -13,12 +13,12 @@ class Club extends Authenticatable
     protected $table = 'clubs';
 
     protected $fillable = [
-        'name',         // Sebelumnya: nama_klub
-        'province',     // Sebelumnya: provinsi
-        'city',         // Sebelumnya: kota
-        'address',      // Sebelumnya: alamat_klub
-        'phone',        // Sebelumnya: kontak_club
-        'email',        // Sebelumnya: email_resmi
+        'name',        
+        'province',     
+        'city',         
+        'address',      
+        'phone',        
+        'email',       
         'password',
     ];
 
@@ -29,7 +29,7 @@ class Club extends Authenticatable
 
     /**
      * Relasi: Satu Club memiliki banyak Athlete.
-     * Kita tambahkan ini agar koneksi ke model Athlete tadi nyambung.
+     * tambahkoneksi ke model Athlete jadi nyambung.
      */
     public function athletes()
     {

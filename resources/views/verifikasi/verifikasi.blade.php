@@ -3,13 +3,9 @@
 @section('title', 'Verifikasi - Swim Base')
 
 @section('content')
-                @include('layouts.sidebar.admin')
-                @include('layouts.header', [
-        'title' => 'Verifikasi',
-        'link' => route('')
-    ])
+    @include('layouts.sidebar.sidebar')
 
-                <style>
+    <style>
                     /* ====== WRAPPER ====== */
                     .content-wrapper {
                         margin-left: 250px; 
@@ -73,52 +69,66 @@
                     <div class="table-wrapper">
                         <table>
                             <thead>
-        <!-- Tanggal Pengajuan, Jenis Data, Pengaju, Ringkasan Data, Bukti Dokumen,  Status Saat Ini, Tombol Aksi: Setujui (Approve) dan Tolak  -->
                                <tr>
                                     <th>No</th>
                                     <th>Tanggal Pengajuan</th>
-                                    <th>Jenis Data</th>
-                                    <th>Pengaju</th>
-                                    <th>Ringkasan Data</th>
-                                    <th>Bukti Dokumen</th>
-                                    <th>Status </th>
+                                    <th>Tipe Pengajuan</th>
+                                    <th>Klub</th>
+                                    <th>Atlet</th>
+                                    <th>Ringkasan</th>
+                                    <th>Status</th>
                                     <th>Aksi</th>
-
                                 </tr>
-
                             </thead>
 
                             <tbody>
-                                @foreach($verifikasis as $index => $verifikasi)
-                                            <tr>
-                                                <td>{{ $index + 1 }}</td>
-                                                <td>{{ $verifikasi->tanggal_pengajuan->format('d-m-Y') }}</td>
-                                                <td>{{ $verifikasi->jenis_data }}</td>
-                                                <td>{{ $verifikasi->pengaju }}</td>
-                                                <td>{{ $verifikasi->ringkasan_data }}</td>
-                                                <td>{{ $verifikasi->bukti_dokumen }}</td>
-                                                <td>{{ $verifikasi->status }}</td>
-                                                <td>{{ ucfirst($verifikasi->status) }}</td>
-                                    <td>
-                                        @if($verifikasi->status === 'pending')
-                                            <form action="{{ route('verifikasi.setujui', $verifikasi->id) }}" method="POST" style="display:inline">
-                                                @csrf
-                                                <button class="btn-action edit">Setujui</button>
-                                            </form>
+                                @forelse($submissions as $index => $submission)
+                                    <tr>
+                                        <td>{{ $index + 1 }}</td>
+                                        <td>{{ $submission->created_at->format('d-m-Y') }}</td>
+                                        <td>{{ ucfirst($submission->submission_type) }}</td>
+                                        <td>{{ $submission->club->nama_klub ?? '-' }}</td>
+                                        <td>{{ $submission->athlete->nama_atlet ?? '-' }}</td>
+                                        <td>
+                                            @if($submission->submission_type === 'update')
+                                                Update Data
+                                            @elseif($submission->submission_type === 'delete')
+                                                Hapus Data
+                                            @endif
+                                        </td>
+                                        <td>
+                                            <span class="badge" style="padding: 5px 10px; border-radius: 5px;
+                                                @if($submission->status === 'pending') background: #fff3cd; color: #856404;
+                                                @elseif($submission->status === 'approved') background: #d4edda; color: #155724;
+                                                @else background: #f8d7da; color: #721c24;
+                                                @endif">
+                                                {{ ucfirst($submission->status) }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            @if($submission->status === 'pending')
+                                                <form action="{{ route('verifikasi.setujui', $submission->id) }}" method="POST" style="display:inline">
+                                                    @csrf
+                                                    <button class="btn-action edit" type="submit">Setujui</button>
+                                                </form>
 
-                                            <form action="{{ route('verifikasi.tolak', $verifikasi->id) }}" method="POST" style="display:inline">
-                                                @csrf
-                                                <button class="btn-action delete"
-                                                    onclick="return confirm('Yakin ingin menolak data ini?')">
-                                                    Tolak
-                                                </button>
-                                            </form>
-                                        @else
-                                            <span>{{ ucfirst($verifikasi->status) }}</span>
-                                        @endif
-                                    </td>
-                                            </tr>
-                                @endforeach
+                                                <form action="{{ route('verifikasi.tolak', $submission->id) }}" method="POST" style="display:inline">
+                                                    @csrf
+                                                    <button class="btn-action delete" type="submit"
+                                                        onclick="return confirm('Yakin ingin menolak data ini?')">
+                                                        Tolak
+                                                    </button>
+                                                </form>
+                                            @else
+                                                <span style="color: #7f8c8d;">{{ ucfirst($submission->status) }}</span>
+                                            @endif
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="8" style="text-align: center; color: #7f8c8d;">Tidak ada pengajuan</td>
+                                    </tr>
+                                @endforelse
                             </tbody>
 
                         </table>

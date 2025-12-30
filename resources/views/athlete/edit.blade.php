@@ -35,8 +35,7 @@
     <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden max-w-3xl">
         
         {{-- UPDATE: Route diarahkan ke method 'submitUpdate' di Controller --}}
-        {{-- Pastikan di web.php route namenya: name('athlete.submit_update') --}}
-        <form action="{{ route('athlete.submit_update', $athlete->id) }}" method="POST">
+        <form action="{{ route('club.athlete.submit_update', $athlete->id) }}" method="POST">
             @csrf
             {{-- Kita pakai POST karena ini membuat record baru di tabel submissions --}}
 
@@ -78,10 +77,10 @@
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none z-20">
                                     <i class="fas fa-map-marker-alt text-gray-400"></i>
                                 </div>
-                                {{-- Ubah name='tempat' jadi 'birth_place' --}}
-                                <select name="birth_place" id="select_kota" class="w-full pl-10">
+                                {{-- Field name: place_of_birth (sesuai Athletes table) --}}
+                                <select name="place_of_birth" id="select_kota" class="w-full pl-10">
                                     {{-- Tampilkan Data Lama Sebagai Option Default --}}
-                                    <option value="{{ $athlete->birth_place }}" selected>{{ $athlete->birth_place }}</option>
+                                    <option value="{{ $athlete->place_of_birth }}" selected>{{ $athlete->place_of_birth }}</option>
                                 </select>
                             </div>
                         </div>

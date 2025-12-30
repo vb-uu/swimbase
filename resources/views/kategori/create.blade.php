@@ -96,9 +96,8 @@
             <div class="card">
                 <h2>Kategori</h2>
 <!--No, Kode, Nama Kategori, Batas Umur, Gender, Aksi-->
-                <form action="#" method="POST">
+                <form action="{{ route('kategori.store') }}" method="POST">
                     @csrf
-                    @method('PUT')
 
                     <div class="form-group">
                         <label for="kode">Kode</label>

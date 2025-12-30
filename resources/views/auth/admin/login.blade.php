@@ -40,6 +40,7 @@
 
         .welcome-text {
             margin-left: 100px;
+            color: #fff
         }
 
         .welcome-text h1 {

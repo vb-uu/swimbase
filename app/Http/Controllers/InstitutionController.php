@@ -38,7 +38,7 @@ class InstitutionController extends Controller
             
             $request->session()->regenerate();
 
-            return redirect()->route('institution.dashboard')
+            return redirect()->route('institution.dashboard') // Ganti sesuai route dashboard institusi
                              ->with('success', 'Login successful (Login Berhasil).');
         }
 

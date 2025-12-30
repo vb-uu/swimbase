@@ -22,6 +22,14 @@ class Institution extends Authenticatable
         'password',
     ];
 
+    public function athletes()
+    {
+        return $this->belongsToMany(
+            Athlete::class,
+            'institution_athlete'
+        )->withTimestamps();
+    }
+
     protected $hidden = [
         'password',
         'remember_token',

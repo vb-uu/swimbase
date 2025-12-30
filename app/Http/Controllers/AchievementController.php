@@ -23,6 +23,24 @@ class AchievementController extends Controller
     }
 
     /**
+     * Menampilkan prestasi milik klub/atlet yang login (HTML View)
+     */
+    public function my()
+    {
+        if (Auth::guard('club')->check()) {
+            $club = Auth::guard('club')->user();
+            $achievements = Achievement::where('club_id', $club->id)
+                                       ->with(['athlete', 'event'])
+                                       ->orderBy('date', 'desc')
+                                       ->get();
+        } else {
+            $achievements = collect();
+        }
+
+        return view('achievement.index', compact('achievements'));
+    }
+
+    /**
      * Menyimpan Prestasi Baru
      */
     public function store(Request $request)

@@ -12,34 +12,31 @@ class Event extends Model
     protected $table = 'events';
 
     protected $fillable = [
-        'slug',
         'name',
+        'slug',
         'location',
         'start_date',
         'end_date',
         'category_id',
         'organizer_id',
         'status',
-        'description', // tambahkan jika ada di migrasi
-        'banner',      // tambahkan jika ada
+        'description',
     ];
 
-    // --- TAMBAHKAN BAGIAN INI ---
     protected $casts = [
         'start_date' => 'datetime',
         'end_date'   => 'datetime',
     ];
-    // ----------------------------
 
-    // Relasi (yang sudah ada sebelumnya)
+    // Relasi ke Category
     public function category()
     {
         return $this->belongsTo(Category::class);
     }
 
+    // Relasi ke Admin (Organizer)
     public function organizer()
     {
-        // Sesuaikan dengan model Admin Anda
         return $this->belongsTo(Admin::class, 'organizer_id');
     }
 }

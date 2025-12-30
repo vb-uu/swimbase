@@ -33,8 +33,8 @@ return Application::configure(basePath: dirname(__DIR__))
                 return route('schuniv.login');
             }
             
-            // Default (jika bukan keduanya) lempar ke halaman welcome
-            return route('welcome');
+            // Default (jika bukan keduanya) lempar ke halaman verifikasi
+            return route('verifikasi');
         });
 
     })

@@ -9,8 +9,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('institutions', function (Blueprint $table) {
-            $table->string('type'); // Isi: 'school' atau 'university'
             $table->id();
+            $table->string('type'); // Isi: 'school' atau 'university'
             $table->string('name');
             $table->text('address');
             $table->string('phone');

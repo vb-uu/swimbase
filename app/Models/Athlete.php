@@ -15,16 +15,30 @@ class Athlete extends Model
     // public $incrementing = false; 
 
     protected $fillable = [
-        'id',           // <--- TAMBAHKAN INI (PENTING)
         'name',
         'birth_date',
         'gender',
         'place_of_birth',
         'club_id',
+        'institution_id',
+        'external_id',
     ];
+
+    public function institution()
+    {
+        return $this->belongsTo(Institution::class);
+    }
 
     public function club()
     {
         return $this->belongsTo(Club::class);
+    }
+
+    public function institutions()
+    {
+        return $this->belongsToMany(
+            Institution::class,
+            'institution_athlete'
+        )->withTimestamps();
     }
 }

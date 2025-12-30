@@ -23,13 +23,13 @@ class DashboardController extends Controller
     // Dashboard untuk Admin (Event Organizer)
     public function admin()
     {
-        return view('dashboard.admin', [
+        return view('admin.admin.admin', [
             'upcoming_events' => Event::where('start_date', '>', now())->get(),
             'total_achievements' => Achievement::count(),
         ]);
     }
 
-    // Dashboard untuk Club (INI YANG TADI ERROR)
+    // Dashboard untuk Club
     public function club()
     {
         $club = auth()->guard('club')->user();
@@ -48,7 +48,7 @@ class DashboardController extends Controller
 
         return view('dashboard.institution', [
             'institution' => $institution,
-            'my_athletes' => Athlete::where('institution_id', $institution->id)->count(),
+            'my_athletes' => $institution->athletes()->count(),
         ]);
     }
 }

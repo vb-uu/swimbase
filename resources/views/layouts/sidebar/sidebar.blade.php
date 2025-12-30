@@ -3,7 +3,10 @@
     $role = 'guest';
     $displayName = 'User';
     $user = null;
-    $guardName = 'web'; // Default guard
+    $guardName = 'web';
+    $badgeText = 'Guest User';
+    $badgeColor = 'bg-gray-500';
+    $gradient = 'from-gray-50 to-white';
 
     // 1. CEK SUPER ADMIN
     if (auth()->guard('super_admin')->check()) {
@@ -94,6 +97,12 @@
                 <i class="fas fa-chart-pie w-6 text-center"></i> Overview
             </a>
 
+            <p class="px-4 text-[11px] font-bold text-gray-400 uppercase tracking-widest mt-6 mb-2">Content Management</p>
+            <a href="{{ route('gallery.index') }}" class="nav-item {{ request()->routeIs('gallery.*') ? 'active-purple' : '' }}">
+                <i class="fas fa-images w-6 text-center"></i> Gallery Management
+            </a>
+
+            {{-- note shuld be fix
             <p class="px-4 text-[11px] font-bold text-gray-400 uppercase tracking-widest mt-6 mb-2">Master Data</p>
             <a href="{{ route('super.admins.index') }}" class="nav-item {{ request()->routeIs('super.admins*') ? 'active-purple' : '' }}">
                 <i class="fas fa-user-shield w-6 text-center"></i> Data Admin
@@ -116,12 +125,16 @@
             </a>
 
             <p class="px-4 text-[11px] font-bold text-gray-400 uppercase tracking-widest mt-6 mb-2">Event Management</p>
-            <a href="{{ route('events.index') }}" class="nav-item {{ request()->routeIs('events.*') ? 'active-blue' : '' }}">
-                <i class="fas fa-calendar-check w-6 text-center"></i> Events List
+            <a href="{{ route('event.index') }}" class="nav-item {{ request()->routeIs('event.*') ? 'active-blue' : '' }}">
+                <i class="fas fa-calendar-check w-6 text-center"></i> Events management
             </a>
             {{-- Menu Baru berdasarkan AchievementSeeder --}}
             <a href="{{ route('achievements.index') }}" class="nav-item {{ request()->routeIs('achievements.*') ? 'active-blue' : '' }}">
                 <i class="fas fa-medal w-6 text-center"></i> Result & Records
+            </a>
+
+            <a href="{{ route('gallery.index') }}" class="nav-item {{ request()->routeIs('gallery.*') ? 'active-blue' : '' }}">
+                <i class="fas fa-images w-6 text-center"></i> Gallery Management
             </a>
 
         {{-- ===============================================================
@@ -134,14 +147,15 @@
             
             <p class="px-4 text-[11px] font-bold text-gray-400 uppercase tracking-widest mt-2 mb-2">Main</p>
             
-            <a href="{{ route('dashboard') }}" class="nav-item {{ request()->routeIs('dashboard') ? $activeClass : '' }}">
+            <a href="{{ route('home') }}" class="nav-item {{ request()->routeIs('dashboard') ? $activeClass : '' }}">
                 <i class="fas fa-th-large w-6 text-center"></i> Dashboard
             </a>
 
             <p class="px-4 text-[11px] font-bold text-gray-400 uppercase tracking-widest mt-6 mb-2">Team Management</p>
             
-            {{-- Menu Athletes (Sesuai Import CSV tadi) --}}
-            <a href="{{ route('athletes.index') }}" class="nav-item {{ request()->routeIs('athletes*') ? $activeClass : '' }}">
+            {{-- Menu Athletes - Dynamic Route Based on Guard --}}
+            <a href="@auth('club'){{ route('club.athlete.index') }}@elseauth('institution'){{ route('institution.athlete.index') }}@endauth" 
+               class="nav-item {{ request()->routeIs('athlete.*') || request()->routeIs('club.athlete.*') || request()->routeIs('institution.athlete.*') ? $activeClass : '' }}">
                 <i class="fas fa-users w-6 text-center"></i> My Athletes
             </a>
             
@@ -151,27 +165,29 @@
             </a>
 
             {{-- Histori Prestasi --}}
-            <a href="{{ route('achievements.my') }}" class="nav-item {{ request()->routeIs('achievements.my') ? $activeClass : '' }}">
+            <a href="{{ route('achievements.index') }}" class="nav-item {{ request()->routeIs('achievements.index') ? $activeClass : '' }}">
                 <i class="fas fa-trophy w-6 text-center"></i> Achievements
             </a>
 
         @endif
 
         {{-- ===============================================================
-             LOGOUT (GLOBAL)
+             LOGOUT (HANYA JIKA LOGIN)
              =============================================================== --}}
-        <div class="mt-8 pt-4 border-t border-gray-100 pb-6 px-4">
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                {{-- Kirim input hidden agar controller tahu siapa yang logout (opsional tergantung controller) --}}
-                <input type="hidden" name="guard" value="{{ $guardName }}">
-                
-                <button type="submit" class="w-full flex items-center px-4 py-3 text-sm font-medium text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-xl transition-colors group">
-                    <i class="fas fa-sign-out-alt w-6 text-center group-hover:scale-110 transition-transform"></i> 
-                    <span class="ml-3">Logout</span>
-                </button>
-            </form>
-        </div>
+        @if($role !== 'guest')
+            <div class="mt-8 pt-4 border-t border-gray-100 pb-6 px-4">
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    {{-- Kirim input hidden agar controller tahu siapa yang logout (opsional tergantung controller) --}}
+                    <input type="hidden" name="guard" value="{{ $guardName }}">
+                    
+                    <button type="submit" class="w-full flex items-center px-4 py-3 text-sm font-medium text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-xl transition-colors group">
+                        <i class="fas fa-sign-out-alt w-6 text-center group-hover:scale-110 transition-transform"></i> 
+                        <span class="ml-3">Logout</span>
+                    </button>
+                </form>
+            </div>
+        @endif
 
     </nav>
 </aside>

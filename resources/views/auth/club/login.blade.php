@@ -21,8 +21,8 @@
             height: calc(100% - 72px); padding: 0 4rem;
             position: relative; z-index: 1;
         }
-        .welcome-text { margin-left: 100px; }
-        .welcome-text h1 { font-size: 3rem; font-weight: 900; margin-bottom: 0.5rem; }
+        .welcome-text { margin-left: 100px; max-width: 500px; }
+        .welcome-text h1 { font-size: 3rem; font-weight: 900; margin-bottom: 0.5rem; color: #fff; }
         .welcome-text p { font-size: 1.25rem; color: #ddd; }
         .login-box {
             background-color: rgba(0, 0, 0, 0.55); padding: 2rem;

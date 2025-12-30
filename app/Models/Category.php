@@ -9,15 +9,18 @@ class Category extends Model
 {
     use HasFactory;
 
-    // Nama tabel disesuaikan dengan ejaan bahasa Inggris yang benar
+    // Nama tabel
     protected $table = 'categories';
 
     protected $fillable = [
-        'name',
-        'slug',
-        'description',
+        'kode',
+        'nama_kategori',
+        'batas_umur',
+        'gender',
     ];
-    
-    // OPSI: Jika kategori ini nanti punya relasi (misal ke Event atau Berita)
-    // kamu bisa tambahkan function relasinya di sini nanti.
+
+    protected $casts = [
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
 }
