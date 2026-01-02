@@ -4,10 +4,12 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Athlete;
+use App\Models\Submission;
+use Illuminate\Support\Facades\Log;
 
 class InstitutionAthleteController extends Controller
 {
-    /**
+    /*
      * Menampilkan daftar atlet institution
      */
     public function index()
@@ -54,7 +56,7 @@ class InstitutionAthleteController extends Controller
             return redirect()->route('institution.athlete.index')
                              ->with('success', 'Atlet berhasil ditambahkan!');
         } catch (\Exception $e) {
-            \Log::error('Error creating athlete for institution: ' . $e->getMessage());
+            Log::error('Error creating athlete for institution: ' . $e->getMessage());
             return back()->withInput()
                          ->with('error', 'Gagal menambahkan atlet. Error: ' . $e->getMessage());
         }
@@ -118,7 +120,7 @@ class InstitutionAthleteController extends Controller
             'gender'        => 'required|in:Putra,Putri',
             'place_of_birth' => 'required|string|max:255',
             'birth_date'    => 'required|date|before:today',
-            'reason'        => 'required|string', // Alasan perubahan
+            'reason'        => 'required|string',
         ]);
         
         try {
@@ -139,7 +141,7 @@ class InstitutionAthleteController extends Controller
             return redirect()->route('institution.athlete.index')
                              ->with('success', 'Pengajuan perubahan data telah dikirim. Menunggu persetujuan Admin.');
         } catch (\Exception $e) {
-            \Log::error('Error submitting athlete update: ' . $e->getMessage());
+            Log::error('Error submitting athlete update: ' . $e->getMessage());
             return back()->withInput()
                          ->with('error', 'Gagal mengirim pengajuan. Error: ' . $e->getMessage());
         }

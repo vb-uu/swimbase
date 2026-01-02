@@ -90,7 +90,7 @@ class ClubController extends Controller
         ]);
 
         // 3. Redirect ke halaman Login
-        return redirect()->route('club.login')->with('success', 'Registration successful. Please login.');
+        return redirect()->route('club.club.login')->with('success', 'Registration successful. Please login.');
     }
 
     /**
@@ -115,6 +115,6 @@ class ClubController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('club.login')->with('success', 'You have been logged out.');
+        return redirect()->route('club.club.login')->with('success', 'You have been logged out.');
     }
 }

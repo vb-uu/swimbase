@@ -10,11 +10,11 @@ return new class extends Migration
     {
         Schema::create('institutions', function (Blueprint $table) {
             $table->id();
-            $table->string('type'); // Isi: 'school' atau 'university'
+            $table->string('type'); 
             $table->string('name');
             $table->text('address');
             $table->string('phone');
-            $table->string('email')->unique(); // Email login
+            $table->string('email')->unique(); 
             $table->string('password');
             $table->rememberToken();
             $table->timestamps();

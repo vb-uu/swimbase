@@ -5,10 +5,13 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Athlete;      // Model Baru
 use App\Models\Submission;   // Model Baru
+use App\Models\Achievement;  // Model untuk Event History
 use Illuminate\Support\Facades\Auth;
 
 class AthleteController extends Controller
 {
+
+
     // MENAMPILKAN DAFTAR ATLET
     public function index()
     {
@@ -64,7 +67,7 @@ class AthleteController extends Controller
             });
         }
 
-        $athletes = $query->orderBy('name')->get();
+        $athletes = $query->orderBy('name')->paginate(12);
 
         // Statistik
         $total_athletes = Athlete::count();
@@ -220,7 +223,28 @@ class AthleteController extends Controller
 
     // RESOURCE ROUTE: DELETE METHOD
     public function destroy($id)
-{
-    return $this->submitDelete($id);
-}
+    {
+        // Allow both Club/Institution dan Super Admin
+        if (Auth::guard('super_admin')->check()) {
+            // Super Admin delete
+            $athlete = Athlete::findOrFail($id);
+            $athlete->delete();
+            return redirect()->route('super.athletes.index')->with('success', 'Athlete deleted successfully');
+        }
+        
+        // Club/Institution delete
+        return $this->submitDelete($id);
+    }
+
+    public function show_athelete_event($id){
+        $athlete = Athlete::with(['club', 'institutions'])->findOrFail($id);
+        
+        // Get all achievements for this athlete, sorted by date
+        $achievements = Achievement::where('athlete_id', $id)
+            ->with(['event', 'category'])
+            ->orderBy('date', 'desc')
+            ->get();
+
+        return view('athlete.showatheles', compact('athlete', 'achievements'));
+    }
 }

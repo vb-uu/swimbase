@@ -9,7 +9,7 @@ class LoginController extends Controller
 {
     public function welcome_selection()
     {
-        return view('home');
+        return view('welcome');
     }
 
     /**
@@ -35,5 +35,10 @@ class LoginController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('login.selection')->with('success', 'Logout berhasil');
+    }
+
+    public function Welcome()
+    {
+        return view('welcome');
     }
 }

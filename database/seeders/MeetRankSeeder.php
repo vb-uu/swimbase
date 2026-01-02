@@ -10,6 +10,7 @@ use App\Models\Event;
 use App\Models\Admin;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Symfony\Component\Yaml\Yaml;
 
 class MeetRankSeeder extends Seeder
 {
@@ -18,7 +19,7 @@ class MeetRankSeeder extends Seeder
      */
     public function run(): void
     {
-        // Hapus data lama terlebih dahulu (urutan penting: Achievement dulu, baru Athlete)
+        // Hapus data lama terlebih dahulu
         $this->command->info("Menghapus data Achievement lama...");
         Achievement::truncate();
         
@@ -39,6 +40,10 @@ class MeetRankSeeder extends Seeder
         foreach ($csvFiles as $gender => $csvFile) {
             $this->importFromCSV($csvFile, $gender);
         }
+
+        $this->command->info("=====================================");
+        $this->command->info("Seeding Selesai!");
+        $this->command->info("=====================================");
     }
 
     /**
@@ -61,6 +66,18 @@ class MeetRankSeeder extends Seeder
         $currentCategory = null;
         $lineCount = 0;
         $importedCount = 0;
+        $meetName = null;
+
+        // Parse baris pertama untuk mendapatkan Meet Name
+        $firstLine = fgetcsv($file);
+        if ($firstLine && !empty(trim($firstLine[0]))) {
+            // Extract meet name dari "MEET RANK - KRASSIDIY2024"
+            $meetInfo = trim($firstLine[0]);
+            if (preg_match('/MEET RANK\s*-\s*(.+)/', $meetInfo, $matches)) {
+                $meetName = trim($matches[1]);
+            }
+        }
+        rewind($file);
 
         // Default Event Category
         $eventCategory = Category::firstOrCreate(
@@ -71,16 +88,17 @@ class MeetRankSeeder extends Seeder
             ]
         );
 
-        // Default Event
+        // Default Event dengan data dari CSV
         $admin = Admin::first();
+        $eventName = $meetName ?? 'KRASSIDIY2024';
         $event = Event::firstOrCreate(
-            ['name' => 'KRASSIDIY 2024'],
+            ['name' => $eventName],
             [
-                'slug' => 'krassidiy-2024',
+                'slug' => strtolower(str_replace(' ', '-', $eventName)),
                 'location' => 'Yogyakarta',
                 'start_date' => now(),
                 'end_date' => now()->addDays(5),
-                'description' => 'Kejuaraan Renang Antar Sekolah Sumatera Indonesia DIY 2024',
+                'description' => $eventName,
                 'category_id' => $eventCategory->id,
                 'organizer_id' => $admin?->id,
                 'status' => 'completed'
@@ -97,9 +115,9 @@ class MeetRankSeeder extends Seeder
                 continue;
             }
 
-            // Deteksi kategori (baris yang dimulai dengan angka seperti "A01")
+            // Deteksi kategori (baris yang dimulai dengan angka seperti "A01", "B01", "C01", etc)
             $firstCell = trim($row[0]);
-            if (preg_match('/^\((A\d{2})\)\s+(.+)/', $firstCell, $matches)) {
+            if (preg_match('/^\(([A-Z]\d{2})\)\s+(.+)/', $firstCell, $matches)) {
                 $categoryCode = $matches[1];
                 $categoryName = trim($matches[2]);
                 

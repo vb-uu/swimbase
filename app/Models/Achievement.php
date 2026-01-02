@@ -35,6 +35,11 @@ class Achievement extends Model
         return $this->belongsTo(Event::class);
     }
     
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
+    
     public function club()
     {
         return $this->belongsTo(Club::class);

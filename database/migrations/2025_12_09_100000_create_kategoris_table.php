@@ -11,8 +11,8 @@ return new class extends Migration
         Schema::create('categories', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('slug')->unique();       // Slug biasanya harus unik
-            $table->text('description')->nullable(); // Deskripsi boleh kosong
+            $table->string('slug')->unique();       
+            $table->text('description')->nullable();
             $table->timestamps();
         });
     }

@@ -247,7 +247,7 @@
             <button type="submit" style="padding: 10px 20px; background: #e63946; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
                 Cari
             </button>
-            <a href="{{ route('atlet') }}" style="padding: 10px 20px; background: #f0f0f0; color: #333; text-decoration: none; border-radius: 8px; font-weight: 600; display: flex; align-items: center;">
+            <a href="{{ route('atlet') }}" style="padding: 10px 20px; background: #f0f0f0; color: #333; text-decoration: none; border-radius: 8px; font-weight: 600; display: inline-flex; align-items: center;">
                 Reset
             </a>
         </form>
@@ -324,6 +324,11 @@
                                         {{ $athlete->gender === 'male' ? '👦 Laki-laki (Putra)' : '👧 Perempuan (Putri)' }}
                                     </span>
                                 </div>
+                                <div>
+                                    <a href="{{ route('athlete.event.show', ['id' => $athlete->id]) }}" style="padding: 10px 40px; background: #667eea; color: white; text-decoration: none; border-radius: 8px; font-weight: 600; transition: 0.3s; display: inline-block;" onmouseover="this.style.background='#5568d3'" onmouseout="this.style.background='#667eea'">
+                                        Event history
+                                    </a>
+                                </div>
 
 
                             </div>
@@ -339,6 +344,55 @@
             </div>
         @endif
     </div>
+
+    {{-- Pagination --}}
+    @if(isset($athletes) && method_exists($athletes, 'hasPages') && $athletes->hasPages())
+    <div style="display: flex; flex-direction: column; gap: 20px; margin-top: 40px;">
+        <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); border: 1px solid #e5e5e5;">
+            <div style="display: flex; flex-direction: column; gap: 20px; align-items: center;">
+                <div style="font-size: 14px; color: #666;">
+                    Menampilkan <span style="font-weight: bold;">{{ $athletes->firstItem() }}</span> hingga <span style="font-weight: bold;">{{ $athletes->lastItem() }}</span> dari <span style="font-weight: bold;">{{ $athletes->total() }}</span> atlet
+                </div>
+                
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center;">
+                    {{--  Tombol sebelumnya --}}
+                    @if($athletes->onFirstPage())
+                        <button disabled style="padding: 8px 12px; background: #f0f0f0; color: #ccc; border: none; border-radius: 8px; cursor: not-allowed; font-weight: 600;">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                    @else
+                        <a href="{{ $athletes->previousPageUrl() }}" style="padding: 8px 12px; background: #667eea; color: white; text-decoration: none; border-radius: 8px; font-weight: 600; transition: 0.3s; display: inline-flex; align-items: center; gap: 5px;" onmouseover="this.style.background='#5568d3'" onmouseout="this.style.background='#667eea'">
+                            <i class="fas fa-chevron-left"></i>
+                        </a>
+                    @endif
+
+                    {{-- nomor halaman --}}
+                    @php
+                        $pages = $athletes->getUrlRange(1, $athletes->lastPage());
+                    @endphp
+                    @foreach($pages as $page => $url)
+                        @if($page == $athletes->currentPage())
+                            <button disabled style="padding: 8px 12px; background: #667eea; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: default;">{{ $page }}</button>
+                        @else
+                            <a href="{{ $url }}" style="padding: 8px 12px; background: #e9ecef; color: #333; text-decoration: none; border-radius: 8px; font-weight: 600; transition: 0.3s; display: inline-block;" onmouseover="this.style.background='#ddd'" onmouseout="this.style.background='#e9ecef'">{{ $page }}</a>
+                        @endif
+                    @endforeach
+
+                    {{-- tombol selanjutnya --}}
+                    @if($athletes->hasMorePages())
+                        <a href="{{ $athletes->nextPageUrl() }}" style="padding: 8px 12px; background: #667eea; color: white; text-decoration: none; border-radius: 8px; font-weight: 600; transition: 0.3s; display: inline-flex; align-items: center; gap: 5px;" onmouseover="this.style.background='#5568d3'" onmouseout="this.style.background='#667eea'">
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    @else
+                        <button disabled style="padding: 8px 12px; background: #f0f0f0; color: #ccc; border: none; border-radius: 8px; cursor: not-allowed; font-weight: 600;">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </div>
+    @endif
 </div>
 
 @endsection

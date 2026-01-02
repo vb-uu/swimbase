@@ -281,7 +281,7 @@
                                 <a href="{{ route('institution.login') }}" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 hover:bg-primary hover:text-white transition-colors">
                                     <i class="fas fa-school w-5 text-center"></i> Sekolah / Univ
                                 </a>
-                                <a href="{{ route('club.login') }}" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 hover:bg-primary hover:text-white transition-colors">
+                                <a href="{{ route('club.club.login') }}" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 hover:bg-primary hover:text-white transition-colors">
                                     <i class="fas fa-swimmer w-5 text-center"></i> Klub Renang
                                 </a>
                                 <a href="{{ route('admin.login') }}" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 hover:bg-primary hover:text-white transition-colors">

@@ -61,7 +61,7 @@
 
 <aside class="w-72 bg-white border-r border-gray-100 flex-shrink-0 flex flex-col transition-all duration-300 shadow-[4px_0_24px_rgba(0,0,0,0.02)] z-20 h-screen sticky top-0">
     
-    {{-- PROFILE SECTION --}}
+    {{-- PROFILE/LOGIN SECTION --}}
     <div class="px-6 py-6">
         <div class="p-4 bg-gradient-to-r {{ $gradient }} border border-gray-100 rounded-2xl flex items-center gap-4 shadow-sm group hover:shadow-md transition-all cursor-default">
             <div class="relative">
@@ -83,6 +83,19 @@
             </div>
         </div>
     </div>
+    @if($role === 'guest')
+    <div class="px-6 py-6">
+        <a href="{{ route('login.selection') }}" class="w-full p-4 bg-gradient-to-r from-red-50 to-red-100 border-2 border-red-300 rounded-2xl flex flex-col items-center gap-3 shadow-sm hover:shadow-lg hover:border-red-400 transition-all cursor-pointer group">
+            <div class="p-3 bg-red-500 text-white rounded-full group-hover:scale-110 transition-transform">
+                <i class="fas fa-sign-in-alt text-lg"></i>
+            </div>
+            <div class="text-center">
+                <h3 class="font-bold text-red-700 text-sm">Login Required</h3>
+                <p class="text-[11px] uppercase font-semibold tracking-wider text-red-600 mt-1">Click to sign in</p>
+            </div>
+        </a>
+    </div>
+    @endif
 
     {{-- MENU NAVIGATION --}}
     <nav class="flex-1 overflow-y-auto px-4 space-y-1.5 custom-scrollbar pb-10">
@@ -102,17 +115,23 @@
                 <i class="fas fa-images w-6 text-center"></i> Gallery Management
             </a>
 
-            {{-- note shuld be fix
-            <p class="px-4 text-[11px] font-bold text-gray-400 uppercase tracking-widest mt-6 mb-2">Master Data</p>
-            <a href="{{ route('super.admins.index') }}" class="nav-item {{ request()->routeIs('super.admins*') ? 'active-purple' : '' }}">
-                <i class="fas fa-user-shield w-6 text-center"></i> Data Admin
+            <a href="{{ route('super.users.index') }}" class="nav-item {{ request()->routeIs('gallery.*') ? 'active-purple' : '' }}">
+                <i class="fas fa-images w-6 text-center"></i> Atlet Management
             </a>
-            <a href="{{ route('super.clubs.index') }}" class="nav-item {{ request()->routeIs('super.clubs*') ? 'active-purple' : '' }}">
-                <i class="fas fa-swimmer w-6 text-center"></i> Data Clubs
+
+            <a href="{{ route('super.institutions.management.index') }}" class="nav-item {{ request()->routeIs('gallery.*') ? 'active-purple' : '' }}">
+                <i class="fas fa-images w-6 text-center"></i> Institusion Management
             </a>
-            <a href="{{ route('super.institutions.index') }}" class="nav-item {{ request()->routeIs('super.institutions*') ? 'active-purple' : '' }}">
-                <i class="fas fa-school w-6 text-center"></i> Data Institutions
+
+            <a href="{{ route('super.clubs.management.index') }}" class="nav-item {{ request()->routeIs('gallery.*') ? 'active-purple' : '' }}">
+                <i class="fas fa-images w-6 text-center"></i> Club Management
             </a>
+
+            <a href="{{ route('super.admins.management.index') }}" class="nav-item {{ request()->routeIs('gallery.*') ? 'active-purple' : '' }}">
+                <i class="fas fa-images w-6 text-center"></i> Admin Management 
+            </a>
+
+        
 
         {{-- ===============================================================
              2. MENU ADMIN (OPERATOR LOMBA)
@@ -136,6 +155,8 @@
             <a href="{{ route('gallery.index') }}" class="nav-item {{ request()->routeIs('gallery.*') ? 'active-blue' : '' }}">
                 <i class="fas fa-images w-6 text-center"></i> Gallery Management
             </a>
+
+
 
         {{-- ===============================================================
              3. MENU CLUB & INSTITUTION (PARTICIPANTS)
