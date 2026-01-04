@@ -11,24 +11,17 @@ use Illuminate\Support\Facades\DB;
 
 class SubmissionController extends Controller
 {
-    /**
-     * [ADMIN] Menampilkan daftar pengajuan yang masih Pending
-     */
     public function index()
     {
-        // Ambil pengajuan status 'pending' dengan relasi club & athlete agar query ringan
-        $submissions = Submission::with(['club', 'athlete'])
+        
+        $submissions = Submission::with(['club', 'institution', 'athlete'])
                         ->where('status', 'pending')
                         ->latest()
                         ->get();
 
-        // Pastikan view folder sudah direname jadi resources/views/admin/submission/
         return view('admin.submission.index', compact('submissions'));
     }
 
-    /**
-     * [CLUB] Melihat riwayat/status pengajuan saya
-     */
     public function mySubmissions()
     {
         $clubId = Auth::guard('club')->id();

@@ -5,7 +5,9 @@
 @section('content')
 
     <style>
+        
         * { box-sizing: border-box; }
+
         body, html {
             margin: 0; padding: 0; height: 100%;
             font-family: 'Roboto', sans-serif;
@@ -15,54 +17,80 @@
             overflow: hidden;
             position: relative;
         }
+
         nav { background-color: #000000; padding: 1rem 2rem; z-index: 10; }
+
         .container {
             display: flex; justify-content: space-between; align-items: center;
             height: calc(100% - 72px); padding: 0 4rem;
             position: relative; z-index: 1;
         }
-        .welcome-text { margin-left: 100px; max-width: 500px; }
-        .welcome-text h1 { font-size: 3rem; font-weight: 900; margin-bottom: 0.5rem; color: #fff; }
+
+        .welcome-text { margin-left: 100px; max-width: 500px; color: #fff; }
+        .welcome-text h1 { font-size: 3rem; font-weight: 900; margin-bottom: 0.5rem; }
         .welcome-text p { font-size: 1.25rem; color: #ddd; }
+
+        /* Login Box Style */
         .login-box {
-            background-color: rgba(0, 0, 0, 0.55); padding: 2rem;
-            border-radius: 16px; margin-right: 150px; margin-top: 50px;
-            width: 400px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+            background-color: rgba(0, 0, 0, 0.55);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-right: 150px;
+            margin-top: 50px;
+            width: 400px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
         }
+
         .login-box label { display: block; font-weight: 600; margin-bottom: 0.25rem; color: #eee; }
+
         .input-icon { position: relative; width: 100%; }
+
         .input-icon .icon {
-            width: 22px; height: 22px; position: absolute; left: 14px; top: 23px;
-            transform: translateY(-50%); opacity: 0.9;
+            width: 22px; height: 22px; position: absolute;
+            left: 14px; top: 23px; transform: translateY(-50%); opacity: 0.9;
         }
+
         .input-icon input {
             width: 100%; height: 45px; padding-left: 48px; border-radius: 8px;
-            border: 2px solid rgba(255, 255, 255, 0.5); background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            background: transparent;
             color: #fff; font-size: 15px; outline: none; margin-bottom: 1rem;
         }
         .input-icon input::placeholder { color: #cfcfcf; }
+
+        /* Options (Remember Me & Forgot Pass) */
         .options {
             display: flex; justify-content: space-between; font-size: 0.9rem;
             color: #ccc; margin-bottom: 1rem;
         }
         .options label { display: flex; align-items: center; gap: 0.3rem; }
+
+        /* Button */
         .login-btn {
             width: 100%; padding: 0.75rem; border-radius: 8px; border: none;
             background-color: white; color: black; font-weight: 700;
-            font-size: 1.1rem; cursor: pointer; margin-bottom: 1rem; transition: 0.3s ease;
+            font-size: 1.1rem; cursor: pointer; margin-bottom: 1rem;
+            transition: 0.3s ease;
         }
         .login-btn:hover { background-color: #d22222; color: white; }
+
+        /* Eye Icon */
         .eye-btn {
             position: absolute; right: 12px; top: 23px; transform: translateY(-50%);
             background: none; border: none; cursor: pointer; padding: 0;
         }
         .eye-btn img { width: 22px; opacity: 0.9; }
-        .signup-text {
-            text-align: center; font-size: 0.9rem; color: #ccc; margin-top: 1rem;
-        }
-        .signup-text a { color: #4ea1d3; font-weight: 600; text-decoration: none; }
-        .signup-text a:hover { text-decoration: underline; }
 
+        /* Links & Errors */
+        .signup-text { text-align: center; font-size: 0.9rem; color: #ccc; margin-top: 0.5rem; }
+        .signup-text a { color: #4ea1d3; font-weight: 600; text-decoration: none; }
+        .signup-text a:hover { text-decoration: underline; color: #fff; }
+        
+        .error-msg {
+            color: #ff6b6b; font-size: 0.85rem; margin-top: -10px; margin-bottom: 10px; display: block;
+        }
+
+        /* Responsive */
         @media (max-width: 900px) {
             .container { flex-direction: column; text-align: center; padding: 2rem; }
             .welcome-text { margin: 0; margin-bottom: 2rem; }
@@ -80,56 +108,45 @@
 
             @include('partials.flash_messages')
 
-            {{-- UPDATE: Action mengarah ke route 'club.login.process' --}}
+            {{-- Form Login Club --}}
             <form action="{{ route('club.login.process') }}" method="POST">
                 @csrf
 
                 <label for="email">Email Resmi Klub</label>
                 <div class="input-icon">
                     <img src="{{ asset('images/email-icon.png') }}" class="icon">
-                    
-                    {{-- UPDATE: name="email" (bukan email_resmi) --}}
                     <input type="email" id="email" name="email" 
-                           placeholder="contoh: klub@gmail.com" 
+                           placeholder="Masukkan Email" 
                            value="{{ old('email') }}" required autofocus>
                 </div>
-                
-                {{-- Error Message Email --}}
                 @error('email')
-                    <div style="color: #ff6b6b; font-size: 0.85rem; margin-top: -10px; margin-bottom: 10px;">
-                        {{ $message }}
-                    </div>
+                    <div class="error-msg">{{ $message }}</div>
                 @enderror
 
                 <label for="password">Kata Sandi</label>
                 <div class="input-icon">
                     <img src="{{ asset('images/lock-icon.png') }}" class="icon">
-                    
                     <input id="password-field" type="password" name="password" 
-                           placeholder="Masukkan kata sandi Anda" required>
+                           placeholder="Password" required>
 
                     <button type="button" class="eye-btn" onclick="togglePassword()">
                         <img id="eye-icon" src="{{ asset('images/eye-icon.png') }}">
                     </button>
                 </div>
-                
                 @error('password')
-                    <div style="color: #ff6b6b; font-size: 0.85rem; margin-top: -10px; margin-bottom: 10px;">
-                        {{ $message }}
-                    </div>
+                    <div class="error-msg">{{ $message }}</div>
                 @enderror
 
                 <div class="options">
                     <label>
-                        {{-- UPDATE: name="remember" --}}
                         <input type="checkbox" name="remember"> Ingat Saya
                     </label>
-                    <a href="#" style="color:#2f98f4;">Lupa Password?</a>
+                    <a href="{{ route('password.simple') }}" style="color:#2f98f4;">Lupa Password?</a>
                 </div>
 
                 <button type="submit" class="login-btn">Masuk</button>
-
             </form>
+
             <div class="signup-text">
                 Belum punya akun? <a href="{{ route('club.register') }}">Daftar di sini</a>
             </div>

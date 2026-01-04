@@ -3,13 +3,13 @@
 @section('title', 'Gallery Management')
 
 @section('content')
-<div class="min-h-screen pt-24 pb-12" style="background: linear-gradient(135deg, rgba(100, 100, 100, 0.7), rgba(0, 0, 0, 0.7)), url('/images/dashboard-swim.png'); background-size: cover; background-position: center; background-attachment: fixed;">
+<div class="min-h-screen pt-24 pb-12" style="background: linear-gradient(135deg, #ffffff 0%, #f5f7fa 100%);">
     <div class="max-w-7xl mx-auto px-6">
         {{-- Header --}}
         <div class="mb-8 flex justify-between items-center">
             <div>
-                <h1 class="text-4xl font-bold text-white mb-2">Gallery Management</h1>
-                <p class="text-gray-400">Kelola foto dan galeri yang akan ditampilkan di halaman publik</p>
+                <h1 class="text-4xl font-bold text-gray-800 mb-2">Gallery Management</h1>
+                <p class="text-gray-600">Kelola foto dan galeri yang akan ditampilkan di halaman publik</p>
             </div>
             <a href="{{ route('gallery.create') }}" class="bg-primary hover:bg-red-700 text-white px-6 py-3 rounded-lg font-semibold transition-all flex items-center gap-2">
                 <i class="fas fa-plus"></i> Tambah Galeri

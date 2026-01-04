@@ -238,36 +238,7 @@
                         $isLoggedIn = $superAdminCheck || $adminCheck || $clubCheck || $institutionCheck;
                     @endphp
 
-                    @if($isLoggedIn)
-                        {{-- TAMPILAN DASHBOARD (JIKA LOGIN) --}}
-                        <div class="flex items-center gap-4">
-                            @if($superAdminCheck)
-                                <a href="{{ route('super.dashboard') }}" class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-2 rounded-full font-semibold transition-all flex items-center gap-2">
-                                    <i class="fas fa-user-circle"></i> Super Admin
-                                </a>
-                            @elseif($adminCheck)
-                                <a href="{{ route('admin.dashboard') }}" class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-2 rounded-full font-semibold transition-all flex items-center gap-2">
-                                    <i class="fas fa-user-circle"></i> Admin
-                                </a>
-                            @elseif($clubCheck)
-                                <a href="{{ route('club.dashboard') }}" class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-2 rounded-full font-semibold transition-all flex items-center gap-2">
-                                    <i class="fas fa-user-circle"></i> Klub
-                                </a>
-                            @elseif($institutionCheck)
-                                <a href="{{ route('institution.dashboard') }}" class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-2 rounded-full font-semibold transition-all flex items-center gap-2">
-                                    <i class="fas fa-user-circle"></i> Institusi
-                                </a>
-                            @endif
-                            
-                            {{-- Logout Button --}}
-                            <form action="{{ route('logout') }}" method="POST" class="inline">
-                                @csrf
-                                <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-full font-semibold transition-all">
-                                    <i class="fas fa-sign-out-alt"></i> Logout
-                                </button>
-                            </form>
-                        </div>
-                    @else
+                    @if(!$isLoggedIn)
                         {{-- TAMPILAN MASUK (JIKA GUEST) --}}
                         <div class="dropdown-container">
                             <button class="bg-primary hover:bg-red-700 text-white px-6 py-2 rounded-full font-semibold transition-all flex items-center gap-2">
@@ -281,7 +252,7 @@
                                 <a href="{{ route('institution.login') }}" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 hover:bg-primary hover:text-white transition-colors">
                                     <i class="fas fa-school w-5 text-center"></i> Sekolah / Univ
                                 </a>
-                                <a href="{{ route('club.club.login') }}" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 hover:bg-primary hover:text-white transition-colors">
+                                <a href="{{ route('club.login') }}" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 hover:bg-primary hover:text-white transition-colors">
                                     <i class="fas fa-swimmer w-5 text-center"></i> Klub Renang
                                 </a>
                                 <a href="{{ route('admin.login') }}" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 hover:bg-primary hover:text-white transition-colors">
@@ -295,10 +266,16 @@
                     @endif
                 </div>
 
-                {{-- HAMBURGER BUTTON (Paling Kanan) --}}
-                <button onclick="toggleSidebar()" class="text-white hover:text-primary transition-colors text-2xl">
-                    <i class="fas fa-bars"></i>
-                </button>
+                {{-- HAMBURGER BUTTON (Hanya untuk Mobile di Area Login) --}}
+                @if(!$isLoggedIn)
+                    <button onclick="toggleSidebar()" class="md:hidden text-white hover:text-primary transition-colors text-2xl">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                @else
+                    <button onclick="toggleSidebar()" class="text-white hover:text-primary transition-colors text-2xl">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                @endif
             </div>
         </div>
     </nav>

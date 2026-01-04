@@ -77,8 +77,8 @@
                                 class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition-all text-gray-600 bg-white appearance-none cursor-pointer"
                                 required>
                             <option value="">Pilih Jenis Kelamin</option>
-                            <option value="male" {{ old('gender', $athlete->gender) == 'male' ? 'selected' : '' }}>Laki-laki (Putra)</option>
-                            <option value="female" {{ old('gender', $athlete->gender) == 'female' ? 'selected' : '' }}>Perempuan (Putri)</option>
+                            <option value="Putra" {{ old('gender', $athlete->gender) == 'Putra' ? 'selected' : '' }}>Laki-laki (Putra)</option>
+                            <option value="Putri" {{ old('gender', $athlete->gender) == 'Putri' ? 'selected' : '' }}>Perempuan (Putri)</option>
                         </select>
                         <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
                             <i class="fas fa-chevron-down text-gray-400 text-xs"></i>
@@ -149,6 +149,30 @@
                             <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
                         @enderror
                     </div>
+                </div>
+
+                {{-- Specialist/Gaya Utama --}}
+                <div class="space-y-2">
+                    <label for="specialist" class="text-sm font-semibold text-gray-700">Spesialisasi/Gaya Utama</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none z-10">
+                            <i class="fas fa-swimmer text-gray-400"></i>
+                        </div>
+                        <select name="specialist" id="specialist" 
+                                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition-all text-gray-600 bg-white appearance-none cursor-pointer">
+                            <option value="">Pilih Gaya Utama (Opsional)</option>
+                            <option value="Gaya Bebas" {{ old('specialist', $athlete->specialist) == 'Gaya Bebas' ? 'selected' : '' }}>Gaya Bebas</option>
+                            <option value="Gaya Punggung" {{ old('specialist', $athlete->specialist) == 'Gaya Punggung' ? 'selected' : '' }}>Gaya Punggung</option>
+                            <option value="Gaya Dada" {{ old('specialist', $athlete->specialist) == 'Gaya Dada' ? 'selected' : '' }}>Gaya Dada</option>
+                            <option value="Gaya Kupu-kupu" {{ old('specialist', $athlete->specialist) == 'Gaya Kupu-kupu' ? 'selected' : '' }}>Gaya Kupu-kupu</option>
+                        </select>
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                            <i class="fas fa-chevron-down text-gray-400 text-xs"></i>
+                        </div>
+                    </div>
+                    @error('specialist')
+                        <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <hr class="border-gray-100">

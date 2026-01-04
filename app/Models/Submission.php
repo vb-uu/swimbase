@@ -14,6 +14,7 @@ class Submission extends Model
     protected $fillable = [
         'athlete_id',       // Sebelumnya: atlet_id
         'club_id',          // Sebelumnya: club_id
+        'institution_id',   // NEW: untuk institution submissions
         'submission_type',  // Sebelumnya: tipe_pengajuan
         'new_data',         // Sebelumnya: data_baru
         'reason',           // Sebelumnya: alasan
@@ -43,6 +44,15 @@ class Submission extends Model
     public function club()
     {
         return $this->belongsTo(Club::class);
+    }
+
+    /**
+     * Relasi ke Institution
+     * Untuk submission dari institution
+     */
+    public function institution()
+    {
+        return $this->belongsTo(Institution::class);
     }
 
     /**

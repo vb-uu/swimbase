@@ -16,7 +16,7 @@
         $guardName = 'super_admin';
         
         // Style: Purple
-        $badgeText = 'Master Control';
+        $badgeText = 'Kontrol Utama';
         $badgeColor = 'bg-purple-500';
         $gradient = 'from-purple-50 to-white';
         
@@ -28,7 +28,7 @@
         $guardName = 'admin';
         
         // Style: Blue
-        $badgeText = 'Event Organizer';
+        $badgeText = 'Penyelenggara Lomba';
         $badgeColor = 'bg-blue-500';
         $gradient = 'from-blue-50 to-white';
 
@@ -36,7 +36,7 @@
     } elseif (auth()->guard('club')->check()) {
         $user = auth()->guard('club')->user();
         $role = 'club';
-        $displayName = $user->name ?? 'Club Member'; 
+        $displayName = $user->name ?? 'Admin Klub'; 
         $guardName = 'club';
         
         // Style: Red
@@ -49,7 +49,7 @@
     } elseif (auth()->guard('institution')->check()) {
         $user = auth()->guard('institution')->user();
         $role = 'institution';
-        $displayName = $user->name ?? 'Institution Rep';
+        $displayName = $user->name ?? 'Admin Institusi';
         $guardName = 'institution';
         
         // Style: Orange
@@ -61,100 +61,80 @@
 
 <aside class="w-72 bg-white border-r border-gray-100 flex-shrink-0 flex flex-col transition-all duration-300 shadow-[4px_0_24px_rgba(0,0,0,0.02)] z-20 h-screen sticky top-0">
     
-    {{-- PROFILE/LOGIN SECTION --}}
-    <div class="px-6 py-6">
-        <div class="p-4 bg-gradient-to-r {{ $gradient }} border border-gray-100 rounded-2xl flex items-center gap-4 shadow-sm group hover:shadow-md transition-all cursor-default">
-            <div class="relative">
-                <img 
-                    src="https://ui-avatars.com/api/?name={{ urlencode($displayName) }}&background=random&color=fff&bold=true"
-                    alt="Profile"
-                    class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-md group-hover:scale-105 transition-transform"
-                >
-                {{-- Status Dot --}}
-                <div class="absolute bottom-0 right-0 w-3 h-3 {{ $badgeColor }} border-2 border-white rounded-full"></div>
-            </div>
-            <div class="overflow-hidden">
-                <h3 class="font-bold text-gray-800 text-sm truncate w-32" title="{{ $displayName }}">
-                    {{ $displayName }}
-                </h3>
-                <p class="text-[10px] uppercase font-semibold tracking-wider text-gray-500">
-                    {{ $badgeText }}
-                </p>
-            </div>
-        </div>
-    </div>
-    @if($role === 'guest')
-    <div class="px-6 py-6">
-        <a href="{{ route('login.selection') }}" class="w-full p-4 bg-gradient-to-r from-red-50 to-red-100 border-2 border-red-300 rounded-2xl flex flex-col items-center gap-3 shadow-sm hover:shadow-lg hover:border-red-400 transition-all cursor-pointer group">
-            <div class="p-3 bg-red-500 text-white rounded-full group-hover:scale-110 transition-transform">
-                <i class="fas fa-sign-in-alt text-lg"></i>
-            </div>
-            <div class="text-center">
-                <h3 class="font-bold text-red-700 text-sm">Login Required</h3>
-                <p class="text-[11px] uppercase font-semibold tracking-wider text-red-600 mt-1">Click to sign in</p>
-            </div>
-        </a>
-    </div>
-    @endif
-
     {{-- MENU NAVIGATION --}}
-    <nav class="flex-1 overflow-y-auto px-4 space-y-1.5 custom-scrollbar pb-10">
+    <nav class="flex-1 overflow-y-auto px-3 pt-6 custom-scrollbar pb-6">
 
         {{-- ===============================================================
              1. MENU SUPER ADMIN
              =============================================================== --}}
         @if($role === 'super_admin')
             
-            <p class="px-4 text-[11px] font-bold text-gray-400 uppercase tracking-widest mt-2 mb-2">Dashboard</p>
-            <a href="{{ route('super.dashboard') }}" class="nav-item {{ request()->routeIs('super.dashboard') ? 'active-purple' : '' }}">
-                <i class="fas fa-chart-pie w-6 text-center"></i> Overview
-            </a>
+            <div class="mb-2">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3">Dasbor</p>
+                <a href="{{ route('super.dashboard') }}" class="nav-item {{ request()->routeIs('super.dashboard') ? 'active-purple' : '' }}">
+                    <i class="fas fa-chart-line w-5 text-center"></i> Ringkasan
+                </a>
+            </div>
 
-            <p class="px-4 text-[11px] font-bold text-gray-400 uppercase tracking-widest mt-6 mb-2">Content Management</p>
-            <a href="{{ route('gallery.index') }}" class="nav-item {{ request()->routeIs('gallery.*') ? 'active-purple' : '' }}">
-                <i class="fas fa-images w-6 text-center"></i> Gallery Management
-            </a>
+            <div class="my-4">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3">Manajemen Konten</p>
+                <div class="space-y-1">
+                    <a href="{{ route('gallery.index') }}" class="nav-item {{ request()->routeIs('gallery.*') ? 'active-purple' : '' }}">
+                        <i class="fas fa-images w-5 text-center"></i> Manajemen Galeri
+                    </a>
 
-            <a href="{{ route('super.users.index') }}" class="nav-item {{ request()->routeIs('gallery.*') ? 'active-purple' : '' }}">
-                <i class="fas fa-images w-6 text-center"></i> Atlet Management
-            </a>
+                    <a href="{{ route('super.users.index') }}" class="nav-item {{ request()->routeIs('super.users.*') ? 'active-purple' : '' }}">
+                        <i class="fas fa-swimmer w-5 text-center"></i> Manajemen Atlet
+                    </a>
 
-            <a href="{{ route('super.institutions.management.index') }}" class="nav-item {{ request()->routeIs('gallery.*') ? 'active-purple' : '' }}">
-                <i class="fas fa-images w-6 text-center"></i> Institusion Management
-            </a>
+                    <a href="{{ route('super.institutions.management.index') }}" class="nav-item {{ request()->routeIs('super.institutions.*') ? 'active-purple' : '' }}">
+                        <i class="fas fa-school w-5 text-center"></i> Manajemen Institusi
+                    </a>
 
-            <a href="{{ route('super.clubs.management.index') }}" class="nav-item {{ request()->routeIs('gallery.*') ? 'active-purple' : '' }}">
-                <i class="fas fa-images w-6 text-center"></i> Club Management
-            </a>
+                    <a href="{{ route('super.clubs.management.index') }}" class="nav-item {{ request()->routeIs('super.clubs.*') ? 'active-purple' : '' }}">
+                        <i class="fas fa-users w-5 text-center"></i> Manajemen Klub
+                    </a>
 
-            <a href="{{ route('super.admins.management.index') }}" class="nav-item {{ request()->routeIs('gallery.*') ? 'active-purple' : '' }}">
-                <i class="fas fa-images w-6 text-center"></i> Admin Management 
-            </a>
-
-        
+                    <a href="{{ route('super.admins.management.index') }}" class="nav-item {{ request()->routeIs('super.admins.*') ? 'active-purple' : '' }}">
+                        <i class="fas fa-user-shield w-5 text-center"></i> Manajemen Admin 
+                    </a>
+                </div>
+            </div>
 
         {{-- ===============================================================
              2. MENU ADMIN (OPERATOR LOMBA)
              =============================================================== --}}
         @elseif($role === 'admin')
             
-            <p class="px-4 text-[11px] font-bold text-gray-400 uppercase tracking-widest mt-2 mb-2">Main</p>
-            <a href="{{ route('admin.dashboard') }}" class="nav-item {{ request()->routeIs('admin.dashboard') ? 'active-blue' : '' }}">
-                <i class="fas fa-home w-6 text-center"></i> Dashboard
-            </a>
+            <div class="mb-2">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3">Utama</p>
+                <div class="space-y-1">
+                    <a href="{{ route('admin.dashboard') }}" class="nav-item {{ request()->routeIs('admin.dashboard') ? 'active-blue' : '' }}">
+                        <i class="fas fa-home w-5 text-center"></i> Dasbor
+                    </a>
 
-            <p class="px-4 text-[11px] font-bold text-gray-400 uppercase tracking-widest mt-6 mb-2">Event Management</p>
-            <a href="{{ route('event.index') }}" class="nav-item {{ request()->routeIs('event.*') ? 'active-blue' : '' }}">
-                <i class="fas fa-calendar-check w-6 text-center"></i> Events management
-            </a>
-            {{-- Menu Baru berdasarkan AchievementSeeder --}}
-            <a href="{{ route('achievements.index') }}" class="nav-item {{ request()->routeIs('achievements.*') ? 'active-blue' : '' }}">
-                <i class="fas fa-medal w-6 text-center"></i> Result & Records
-            </a>
+                    <a href="{{ route('admin.profile.show') }}" class="nav-item {{ request()->routeIs('admin.profile.*') ? 'active-blue' : '' }}">
+                        <i class="fas fa-user-circle w-5 text-center"></i> Profil Saya
+                    </a>
+                </div>
+            </div>
 
-            <a href="{{ route('gallery.index') }}" class="nav-item {{ request()->routeIs('gallery.*') ? 'active-blue' : '' }}">
-                <i class="fas fa-images w-6 text-center"></i> Gallery Management
-            </a>
+            <div class="my-4">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3">Manajemen Lomba</p>
+                <div class="space-y-1">
+                    <a href="{{ route('admin.event.index') }}" class="nav-item {{ request()->routeIs('admin.event.*') ? 'active-blue' : '' }}">
+                        <i class="fas fa-calendar-check w-5 text-center"></i> Manajemen Lomba
+                    </a>
+
+                    <a href="{{ route('admin.dashboard') }}" class="nav-item {{ request()->routeIs('admin.achievements.*') ? 'active-blue' : '' }}">
+                        <i class="fas fa-medal w-5 text-center"></i> Hasil & Rekor
+                    </a>
+
+                    <a href="{{ route('gallery.index') }}" class="nav-item {{ request()->routeIs('gallery.*') ? 'active-blue' : '' }}">
+                        <i class="fas fa-images w-5 text-center"></i> Manajemen Galeri
+                    </a>
+                </div>
+            </div>
 
 
 
@@ -166,29 +146,42 @@
             {{-- Tentukan warna active berdasarkan role --}}
             @php $activeClass = ($role === 'club') ? 'active-red' : 'active-orange'; @endphp
             
-            <p class="px-4 text-[11px] font-bold text-gray-400 uppercase tracking-widest mt-2 mb-2">Main</p>
-            
-            <a href="{{ route('home') }}" class="nav-item {{ request()->routeIs('dashboard') ? $activeClass : '' }}">
-                <i class="fas fa-th-large w-6 text-center"></i> Dashboard
-            </a>
+            <div class="mb-2">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3">Utama</p>
+                @php
+                    if ($role === 'club') {
+                        $dashboardHref = 'http://127.0.0.1:8000/club';
+                    } elseif ($role === 'institution') {
+                        $dashboardHref = 'http://127.0.0.1:8000/institution/dashboard';
+                    } else {
+                        $dashboardHref = route('home');
+                    }
+                @endphp
+                <a href="{{ $dashboardHref }}" class="nav-item {{ request()->routeIs('dashboard') ? $activeClass : '' }}">
+                    <i class="fas fa-th-large w-5 text-center"></i> Dasbor
+                </a>
+            </div>
 
-            <p class="px-4 text-[11px] font-bold text-gray-400 uppercase tracking-widest mt-6 mb-2">Team Management</p>
-            
-            {{-- Menu Athletes - Dynamic Route Based on Guard --}}
-            <a href="@auth('club'){{ route('club.athlete.index') }}@elseauth('institution'){{ route('institution.athlete.index') }}@endauth" 
-               class="nav-item {{ request()->routeIs('athlete.*') || request()->routeIs('club.athlete.*') || request()->routeIs('institution.athlete.*') ? $activeClass : '' }}">
-                <i class="fas fa-users w-6 text-center"></i> My Athletes
-            </a>
-            
-            {{-- Menu Events (Pendaftaran) --}}
-            <a href="{{ route('events.list') }}" class="nav-item {{ request()->routeIs('events.list') ? $activeClass : '' }}">
-                <i class="fas fa-calendar-alt w-6 text-center"></i> Join Events
-            </a>
+            <div class="my-4">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3">Manajemen Tim</p>
+                <div class="space-y-1">
+                    {{-- Menu Athletes - Dynamic Route Based on Guard --}}
+                    <a href="@auth('club'){{ route('club.athlete.index') }}@elseauth('institution'){{ route('institution.athlete.index') }}@endauth" 
+                       class="nav-item {{ request()->routeIs('athlete.*') || request()->routeIs('club.athlete.*') || request()->routeIs('institution.athlete.*') ? $activeClass : '' }}">
+                        <i class="fas fa-users w-5 text-center"></i> Atlet Saya
+                    </a>
+                    
+                    {{-- Menu Events (Pendaftaran) --}}
+                    <a href="{{ route('events.list') }}" class="nav-item {{ request()->routeIs('events.list') ? $activeClass : '' }}">
+                        <i class="fas fa-calendar-alt w-5 text-center"></i> Ikuti Lomba
+                    </a>
 
-            {{-- Histori Prestasi --}}
-            <a href="{{ route('achievements.index') }}" class="nav-item {{ request()->routeIs('achievements.index') ? $activeClass : '' }}">
-                <i class="fas fa-trophy w-6 text-center"></i> Achievements
-            </a>
+                    {{-- Histori Prestasi --}}
+                    <a href="{{ route('achievements.index') }}" class="nav-item {{ request()->routeIs('achievements.index') ? $activeClass : '' }}">
+                        <i class="fas fa-trophy w-5 text-center"></i> Prestasi
+                    </a>
+                </div>
+            </div>
 
         @endif
 
@@ -196,15 +189,14 @@
              LOGOUT (HANYA JIKA LOGIN)
              =============================================================== --}}
         @if($role !== 'guest')
-            <div class="mt-8 pt-4 border-t border-gray-100 pb-6 px-4">
-                <form method="POST" action="{{ route('logout') }}">
+            <div class="mt-auto pt-4 border-t border-gray-200 px-3">
+                <form method="POST" action="{{ route('logout') }}" class="w-full">
                     @csrf
-                    {{-- Kirim input hidden agar controller tahu siapa yang logout (opsional tergantung controller) --}}
                     <input type="hidden" name="guard" value="{{ $guardName }}">
                     
-                    <button type="submit" class="w-full flex items-center px-4 py-3 text-sm font-medium text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-xl transition-colors group">
-                        <i class="fas fa-sign-out-alt w-6 text-center group-hover:scale-110 transition-transform"></i> 
-                        <span class="ml-3">Logout</span>
+                    <button type="submit" class="w-full flex items-center px-4 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 rounded-lg transition-all group shadow-md hover:shadow-lg">
+                        <i class="fas fa-sign-out-alt w-5 text-center group-hover:scale-110 transition-transform"></i> 
+                        <span class="ml-3">Keluar</span>
                     </button>
                 </form>
             </div>
@@ -219,7 +211,7 @@
 <style>
     /* Base Nav Item */
     .nav-item {
-        @apply flex items-center px-4 py-3 text-sm rounded-xl transition-all font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 cursor-pointer mb-1;
+        @apply flex items-center px-4 py-2 text-sm rounded-lg transition-all font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 cursor-pointer;
     }
     
     /* Club Active (Red) */
@@ -249,6 +241,6 @@
     /* Custom Scrollbar for Sidebar */
     .custom-scrollbar::-webkit-scrollbar { width: 4px; }
     .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-    .custom-scrollbar::-webkit-scrollbar-thumb { background-color: #f1f1f1; border-radius: 20px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background-color: #e5e7eb; border-radius: 20px; }
     .custom-scrollbar:hover::-webkit-scrollbar-thumb { background-color: #d1d5db; }
 </style>

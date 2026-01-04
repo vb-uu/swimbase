@@ -18,7 +18,7 @@
                     </div>
                 </div>
                 <button class="w-full sm:w-auto px-6 py-2.5 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors font-medium shadow-lg border border-gray-800">
-                    Edit Profile
+                    <a href="{{ route('institution.profile.edit') }}" class="text-white no-underline">Edit Profile</a>
                 </button>
             </div>
 
@@ -117,12 +117,6 @@
                         @enderror
                     </div>
 
-                    {{-- Submit Button --}}
-                    <div class="flex justify-end pt-4">
-                        <button type="submit" class="px-8 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors font-medium shadow-lg border border-gray-800">
-                            Save Changes
-                        </button>
-                    </div>
                 </div>
             </form>
 

@@ -34,7 +34,7 @@ class DashboardController extends Controller
     {
         $club = auth()->guard('club')->user();
         
-        return view('dashboard.club', [
+        return view('club.index', [
             'club' => $club,
             'my_athletes' => Athlete::where('club_id', $club->id)->count(),
             // Tambahkan data lain yang ingin ditampilkan di dashboard klub
@@ -45,8 +45,7 @@ class DashboardController extends Controller
     public function institution()
     {
         $institution = auth()->guard('institution')->user();
-
-        return view('dashboard.institution', [
+        return view('institution.index', [
             'institution' => $institution,
             'my_athletes' => $institution->athletes()->count(),
         ]);

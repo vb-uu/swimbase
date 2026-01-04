@@ -13,14 +13,13 @@ return new class extends Migration
     $table->id();
     $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
     
+    $table->string('code')->default('EVENT'); // Event code
     $table->string('name');
-    $table->string('slug')->unique();
+    $table->string('slug')->nullable(); // Keep for future use
     $table->string('location');
     $table->dateTime('start_date');
     $table->dateTime('end_date');
     
-    // PERBAIKAN DI SINI:
-    // Mengarah ke tabel 'users' (karena admin adalah user)
     $table->foreignId('organizer_id')->constrained('admins')->onDelete('cascade');
     
     $table->string('status')->default('upcoming');

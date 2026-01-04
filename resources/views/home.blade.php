@@ -204,7 +204,7 @@
     }
 
     .event-img-wrapper {
-        height: 160px; /* Tinggi gambar dikecilkan */
+        height: 160px;
         position: relative;
         overflow: hidden;
     }
@@ -212,7 +212,7 @@
         transition: transform 0.5s ease;
     }
     .event-card:hover .event-img-wrapper img {
-        transform: scale(1.05); /* Zoom effect dikit */
+        transform: scale(1.05);
     }
 
     .date-tag {
@@ -271,7 +271,7 @@
     }
     .link-detail:hover { gap: 8px; }
 
-    /* RESPONSIVE */
+    
     @media (max-width: 768px) {
         .hero-title { font-size: 2.2rem; }
         .stats-container { flex-direction: column; gap: 20px; padding: 20px; }
@@ -279,7 +279,6 @@
         .stats-container { background: transparent; box-shadow: none; border: none; }
     }
 
-    /* ANIMATION */
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
         to { opacity: 1; transform: translateY(0); }
@@ -358,7 +357,7 @@
                         </div>
 
                         <div class="event-footer">
-                            <a href="#" class="link-detail">
+                            <a href="{{ route('events.list') }}" class="link-detail">
                                 Detail Event <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>

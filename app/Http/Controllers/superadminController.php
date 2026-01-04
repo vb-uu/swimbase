@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use App\Models\Club;
 use App\Models\Admin;
+use App\Models\ActivityLog;
+use Illuminate\Support\Facades\Response;
 
 class SuperAdminController extends Controller
 {
@@ -161,6 +163,7 @@ class SuperAdminController extends Controller
         $validated = $request->validate([
             'name'     => 'required|string|max:255|unique:institutions,name',
             'type'     => 'required|in:school,university',
+            'province' => 'required|string',
             'city'     => 'required|string',
             'address'  => 'required|string',
             'phone'    => 'required|string|max:20',
@@ -169,9 +172,10 @@ class SuperAdminController extends Controller
         ]);
 
         try {
-            Institution::create([
+            $institution = Institution::create([
                 'name'     => $validated['name'],
                 'type'     => $validated['type'],
+                'province' => $validated['province'],
                 'city'     => $validated['city'],
                 'address'  => $validated['address'],
                 'phone'    => $validated['phone'],
@@ -179,7 +183,7 @@ class SuperAdminController extends Controller
                 'password' => Hash::make($validated['password']),
             ]);
 
-            return redirect()->route('super.institutions.management.index')
+            return redirect()->route('super.institutions.management.show', $institution->id)
                 ->with('success', 'Institusi berhasil ditambahkan!');
         } catch (\Exception $e) {
             return back()->with('error', 'Gagal menambah institusi: ' . $e->getMessage())->withInput();
@@ -210,6 +214,7 @@ class SuperAdminController extends Controller
         $validated = $request->validate([
             'name'     => 'required|string|max:255|unique:institutions,name,' . $institution->id,
             'type'     => 'required|in:school,university',
+            'province' => 'required|string',
             'city'     => 'required|string',
             'address'  => 'required|string',
             'phone'    => 'required|string|max:20',
@@ -218,12 +223,13 @@ class SuperAdminController extends Controller
         ]);
 
         try {
-            $institution->name    = $validated['name'];
-            $institution->type    = $validated['type'];
-            $institution->city    = $validated['city'];
-            $institution->address = $validated['address'];
-            $institution->phone   = $validated['phone'];
-            $institution->email   = $validated['email'];
+            $institution->name     = $validated['name'];
+            $institution->type     = $validated['type'];
+            $institution->province = $validated['province'];
+            $institution->city     = $validated['city'];
+            $institution->address  = $validated['address'];
+            $institution->phone    = $validated['phone'];
+            $institution->email    = $validated['email'];
 
             if (!empty($validated['password'])) {
                 $institution->password = Hash::make($validated['password']);
@@ -231,7 +237,7 @@ class SuperAdminController extends Controller
 
             $institution->save();
 
-            return redirect()->route('')
+            return redirect()->route('super.institutions.management.show', $institution->id)
                 ->with('success', 'Institusi berhasil diperbarui!');
         } catch (\Exception $e) {
             return back()->with('error', 'Gagal mengupdate institusi: ' . $e->getMessage())->withInput();
@@ -303,18 +309,18 @@ class SuperAdminController extends Controller
             // Handle Logo Upload
             if ($request->hasFile('logo')) {
                 $logoPath = $request->file('logo')->store('clubs/logos', 'public');
-                $club->logo_url = 'clubs/logos/' . basename($logoPath);
+                $club->logo_url = $logoPath;
             }
 
             // Handle Banner Upload
             if ($request->hasFile('banner')) {
                 $bannerPath = $request->file('banner')->store('clubs/banners', 'public');
-                $club->banner_url = 'clubs/banners/' . basename($bannerPath);
+                $club->banner_url = $bannerPath;
             }
 
             $club->save();
 
-            return redirect()->route('super.clubs.management.index')
+            return redirect()->route('super.clubs.management.show', $club->id)
                 ->with('success', 'Klub berhasil ditambahkan!');
         } catch (\Exception $e) {
             return back()->with('error', 'Gagal menambah klub: ' . $e->getMessage())->withInput();
@@ -340,7 +346,7 @@ class SuperAdminController extends Controller
     /**
      * Update the specified club in database
      */
-    public function update(Request $request, Club $club)
+    public function update_clubs(Request $request, Club $club)
     {
         $validated = $request->validate([
             'name'     => 'required|string|max:255|unique:clubs,name,' . $club->id,
@@ -365,21 +371,19 @@ class SuperAdminController extends Controller
             // Handle Logo Upload
             if ($request->hasFile('logo')) {
                 if ($club->logo_url) {
-                    $oldFile = str_replace('clubs/logos/', '', $club->logo_url);
-                    Storage::disk('public')->delete('clubs/logos/' . $oldFile);
+                    Storage::disk('public')->delete($club->logo_url);
                 }
                 $logoPath = $request->file('logo')->store('clubs/logos', 'public');
-                $club->logo_url = 'clubs/logos/' . basename($logoPath);
+                $club->logo_url = $logoPath;
             }
 
             // Handle Banner Upload
             if ($request->hasFile('banner')) {
                 if ($club->banner_url) {
-                    $oldFile = str_replace('clubs/banners/', '', $club->banner_url);
-                    Storage::disk('public')->delete('clubs/banners/' . $oldFile);
+                    Storage::disk('public')->delete($club->banner_url);
                 }
                 $bannerPath = $request->file('banner')->store('clubs/banners', 'public');
-                $club->banner_url = 'clubs/banners/' . basename($bannerPath);
+                $club->banner_url = $bannerPath;
             }
 
             // Update password jika ada
@@ -389,7 +393,7 @@ class SuperAdminController extends Controller
 
             $club->save();
 
-            return redirect()->route('super.clubs.management.index')
+            return redirect()->route('super.clubs.management.show', $club->id)
                 ->with('success', 'Klub berhasil diperbarui!');
         } catch (\Exception $e) {
             return back()->with('error', 'Gagal mengupdate klub: ' . $e->getMessage())->withInput();
@@ -523,6 +527,107 @@ class SuperAdminController extends Controller
                 ->with('success', 'Admin berhasil dihapus!');
         } catch (\Exception $e) {
             return back()->with('error', 'Gagal menghapus admin: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Export System Audit Logs
+     * Mengexport semua activity logs ke file CSV
+     */
+    public function exportAudit(Request $request)
+    {
+        // Hanya Super Admin yang bisa akses
+        if (!Auth::guard('super_admin')->check()) {
+            abort(403, 'Unauthorized access');
+        }
+
+        try {
+            // Ambil semua activity logs
+            $logs = ActivityLog::with(['user'])
+                               ->orderBy('created_at', 'desc')
+                               ->get();
+
+            // Buat nama file dengan timestamp
+            $fileName = 'system_audit_' . now()->format('Y-m-d_H-i-s') . '.csv';
+
+            // Buat CSV content
+            $csv = "ID,User ID,Actor Type,Action,Subject Type,Subject ID,IP Address,User Agent,Metadata,Created At,Updated At\n";
+
+            foreach ($logs as $log) {
+                $csv .= sprintf(
+                    '%d,"%s","%s","%s","%s","%s","%s","%s","%s","%s","%s"' . "\n",
+                    $log->id,
+                    $log->user_id ?? '',
+                    $log->actor_type ?? '',
+                    $log->action ?? '',
+                    $log->subject_type ?? '',
+                    $log->subject_id ?? '',
+                    $log->ip_address ?? '',
+                    str_replace('"', '""', substr($log->user_agent ?? '', 0, 100)),
+                    str_replace('"', '""', json_encode($log->meta ?? [])),
+                    $log->created_at ?? '',
+                    $log->updated_at ?? ''
+                );
+            }
+
+            // Return file download response
+            return Response::make($csv, 200, [
+                'Content-Type' => 'text/csv; charset=utf-8',
+                'Content-Disposition' => 'attachment; filename=' . $fileName,
+            ]);
+
+        } catch (\Exception $e) {
+            return back()->with('error', 'Gagal mengexport audit: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * View System Audit Logs
+     * Menampilkan halaman audit logs dengan pagination
+     */
+    public function viewAuditLog(Request $request)
+    {
+        // Hanya Super Admin yang bisa akses
+        if (!Auth::guard('super_admin')->check()) {
+            abort(403, 'Unauthorized access');
+        }
+
+        try {
+            // Get filter parameters
+            $action = $request->query('action');
+            $actorType = $request->query('actor_type');
+            $search = $request->query('search');
+
+            // Build query
+            $query = ActivityLog::orderBy('created_at', 'desc');
+
+            // Apply filters
+            if ($action) {
+                $query->where('action', $action);
+            }
+
+            if ($actorType) {
+                $query->where('actor_type', $actorType);
+            }
+
+            if ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('ip_address', 'like', "%{$search}%")
+                      ->orWhere('action', 'like', "%{$search}%")
+                      ->orWhere('actor_type', 'like', "%{$search}%");
+                });
+            }
+
+            // Pagination
+            $logs = $query->paginate(50);
+
+            // Get unique actions and actor types for filter dropdowns
+            $actions = ActivityLog::distinct()->pluck('action')->sort();
+            $actorTypes = ActivityLog::distinct()->pluck('actor_type')->sort();
+
+            return view('superadmin.audit_log', compact('logs', 'actions', 'actorTypes', 'action', 'actorType', 'search'));
+        } catch (\Exception $e) {
+            return back()->with('error', 'Error loading audit logs: ' . $e->getMessage());
         }
     }
 }

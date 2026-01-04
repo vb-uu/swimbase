@@ -10,9 +10,6 @@
             <h1 class="text-2xl font-bold text-slate-800">Manajemen Institusi</h1>
             <p class="text-sm text-slate-500 mt-1">Kelola semua institusi pendidikan yang terdaftar dalam sistem.</p>
         </div>
-        <a href="{{ route('super.institutions.management.create') }}" class="px-5 py-2.5 bg-red-600 text-white rounded-lg hover:bg-red-700 font-bold text-sm transition-all flex items-center gap-2 w-fit">
-            <i class="fas fa-plus"></i> Tambah Institusi
-        </a>
     </div>
 
     {{-- Alert Messages --}}
@@ -64,9 +61,6 @@
                             <div class="flex items-center justify-center gap-2">
                                 <a href="{{ route('super.institutions.management.show', $institution->id) }}" class="px-3 py-1.5 bg-blue-50 text-blue-600 border border-blue-200 rounded-lg hover:bg-blue-100 font-bold text-xs transition-colors" title="Lihat">
                                     <i class="fas fa-eye"></i>
-                                </a>
-                                <a href="{{ route('super.institutions.management.edit', $institution->id) }}" class="px-3 py-1.5 bg-amber-50 text-amber-600 border border-amber-200 rounded-lg hover:bg-amber-100 font-bold text-xs transition-colors" title="Edit">
-                                    <i class="fas fa-edit"></i>
                                 </a>
                                 <form action="{{ route('super.institutions.management.destroy', $institution->id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Hapus institusi ini?')">
                                     @csrf

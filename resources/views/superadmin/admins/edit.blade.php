@@ -65,14 +65,13 @@
             </div>
 
             {{-- Confirm Password --}}
-            @if (old('password'))
             <div>
                 <label class="block text-sm font-bold text-slate-700 mb-2">
                     <i class="fas fa-check-circle text-red-600 mr-1"></i> Konfirmasi Password
                 </label>
                 <input type="password" name="password_confirmation" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200" placeholder="Ulangi password">
+                <p class="text-xs text-gray-500 mt-1">Harus sama dengan password baru</p>
             </div>
-            @endif
 
             {{-- Buttons --}}
             <div class="flex gap-3 justify-end pt-4 border-t border-gray-100">

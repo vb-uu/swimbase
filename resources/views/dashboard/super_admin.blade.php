@@ -141,18 +141,12 @@
             <div class="bg-white rounded-3xl border border-gray-100 shadow-sm p-6">
                 <h3 class="font-bold text-slate-800 mb-6">Quick Actions</h3>
                 <div class="space-y-4">
-                    <button class="w-full p-4 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-2xl flex items-center gap-4 transition-all">
+                    <a href="{{ route('super.admins.management.create') }}" class="w-full p-4 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-2xl flex items-center gap-4 transition-all text-decoration-none block">
                         <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm">
                             <i class="fas fa-plus"></i>
                         </div>
-                        <span class="font-bold text-sm">Create New Operator</span>
-                    </button>
-                    <button class="w-full p-4 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-2xl flex items-center gap-4 transition-all">
-                        <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm">
-                            <i class="fas fa-file-export"></i>
-                        </div>
-                        <span class="font-bold text-sm">Export System Audit</span>
-                    </button>
+                        <span class="font-bold text-sm">Create New Admin</span>
+                    </a>
                     <div class="p-6 bg-amber-50 rounded-3xl border border-amber-100 mt-6">
                         <p class="text-amber-800 font-bold text-sm flex items-center gap-2">
                             <i class="fas fa-exclamation-triangle"></i> Security Note

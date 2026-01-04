@@ -128,7 +128,7 @@ class AthleteSeeder extends Seeder
                     [
                         'name'           => $name, 
                         'birth_date'     => $birthDate,
-                        'gender'         => 'Male', 
+                        'gender'         => 'male', 
                         'place_of_birth' => $city,
                         'club_id'        => $club->id,
                     ]

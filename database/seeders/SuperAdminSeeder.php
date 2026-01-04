@@ -31,7 +31,6 @@ class SuperAdminSeeder extends Seeder
                 ],[
                     'name' => $SuperAdmin['name'],
                     'password' => $SuperAdmin['password'],
-                    'role' => $SuperAdmin['role'],
                 ]
                 );
         }

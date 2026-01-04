@@ -13,7 +13,7 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        $kategories = Category::orderBy('nama_kategori')->get();
+        $kategories = Category::orderBy('name')->get();
         return view('kategori.manajemen', compact('kategories'));
     }
 
@@ -31,10 +31,9 @@ class CategoryController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'kode'           => 'required|string|max:255|unique:categories,kode',
-            'nama_kategori'  => 'required|string|max:255',
-            'batas_umur'     => 'required|string|max:255',
-            'gender'         => 'required|string|in:Putra,Putri,Campuran'
+            'name'        => 'required|string|max:255',
+            'slug'        => 'required|string|max:255|unique:categories,slug',
+            'description' => 'nullable|string',
         ]);
 
         Category::create($validated);
@@ -60,10 +59,9 @@ class CategoryController extends Controller
         $kategori = Category::findOrFail($id);
 
         $validated = $request->validate([
-            'kode'           => "required|string|max:255|unique:categories,kode,$id",
-            'nama_kategori'  => 'required|string|max:255',
-            'batas_umur'     => 'required|string|max:255',
-            'gender'         => 'required|string|in:Putra,Putri,Campuran'
+            'name'        => 'required|string|max:255',
+            'slug'        => "required|string|max:255|unique:categories,slug,$id",
+            'description' => 'nullable|string',
         ]);
 
         $kategori->update($validated);

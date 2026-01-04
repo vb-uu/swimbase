@@ -41,6 +41,7 @@ class InstitutionAthleteController extends Controller
             'gender'        => 'required|in:Putra,Putri',
             'place_of_birth' => 'required|string|max:255',
             'birth_date'    => 'required|date|before:today',
+            'specialist'    => 'nullable|string|max:100',
         ]);
 
         $validated['club_id'] = null; // Institution athletes tidak punya club
@@ -120,6 +121,7 @@ class InstitutionAthleteController extends Controller
             'gender'        => 'required|in:Putra,Putri',
             'place_of_birth' => 'required|string|max:255',
             'birth_date'    => 'required|date|before:today',
+            'specialist'    => 'nullable|string|max:100',
             'reason'        => 'required|string',
         ]);
         

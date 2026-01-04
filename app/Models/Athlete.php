@@ -18,6 +18,7 @@ class Athlete extends Model
         'name',
         'birth_date',
         'gender',
+        'specialist',
         'place_of_birth',
         'club_id',
         'institution_id',

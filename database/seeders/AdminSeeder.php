@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Admin;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -10,13 +11,12 @@ class AdminSeeder extends Seeder
 {
     public function run(): void
     {
-        User::updateOrCreate(
+        Admin::updateOrCreate(
             ['email' => 'admin@gmail.com'],
             [
                 'name' => 'andi',
                 'email' => 'admin@gmail.com',
                 'password' => Hash::make('password'),
-                'role' => 'admin',
             ]
         );
     }

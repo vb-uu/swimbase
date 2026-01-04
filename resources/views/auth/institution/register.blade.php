@@ -5,7 +5,6 @@
 @section('content')
 
     <style>
-        /* CSS SAMA SEPERTI SEBELUMNYA */
         * { box-sizing: border-box; }
         body, html {
             margin: 0; padding: 0; height: 100%;
@@ -21,9 +20,9 @@
             display: flex; justify-content: space-between; align-items: center;
             height: calc(100% - 72px); padding: 0 4rem; position: relative; z-index: 1;
         }
-        .welcome-text { margin-left: 100px; max-width: 500px; }
+        .welcome-text { margin-left: 100px; max-width: 500px; color: #fff; }
         .welcome-text h1 { font-size: 3rem; font-weight: 900; margin-bottom: 0.5rem; }
-        .welcome-text p { font-size: 1.25rem; color: #ddd; }
+        .welcome-text p { font-size: 1.25rem; color: #fff; }
 
         .login-box {
             background-color: rgba(0, 0, 0, 0.65); padding: 2.5rem; border-radius: 16px;
@@ -141,7 +140,7 @@
                         <label for="email">Email Resmi</label>
                         <div class="input-icon">
                             <input type="email" id="email" name="email" 
-                                   placeholder="admin@sekolah.sch.id" 
+                                   placeholder="Masukkan Email" 
                                    value="{{ old('email') }}" required>
                         </div>
                         @error('email') <div class="error-msg">{{ $message }}</div> @enderror

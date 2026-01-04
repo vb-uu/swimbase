@@ -243,7 +243,7 @@
                     <div>
                         <label for="email_admin">Email</label>
                         <div class="input-icon">
-                            <input type="email" id="email_resmi" name="email_resmi" value="{{ old('email_resmi') }}" placeholder="admin@gmail.com" required>
+                            <input type="email" id="email_resmi" name="email_resmi" value="{{ old('email_resmi') }}" placeholder="Masukkan Email" required>
                         </div>
                     </div>
                 </div>
@@ -253,7 +253,7 @@
                     <div>
                         <label for="password">Password</label>
                         <div class="input-icon">
-                            <input id="password-field" type="password" name="password" placeholder="Masukkan password"
+                            <input id="password-field" type="password" name="password" placeholder="Password"
                                 required>
                             <button type="button" class="eye-btn" onclick="togglePassword()">
                                 <img id="eye-icon" src="{{ asset('images/eye-icon.png') }}">

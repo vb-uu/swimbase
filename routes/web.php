@@ -6,8 +6,11 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ClubController;
+use App\Http\Controllers\ClubProfileController;
 use App\Http\Controllers\InstitutionController;
+use App\Http\Controllers\InstitutionProfileController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AdminProfileController;
 use App\Http\Controllers\SuperAdminController;
 use App\Http\Controllers\AthleteController;
 use App\Http\Controllers\SubmissionController;
@@ -16,6 +19,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\AchievementController;
 use App\Http\Controllers\GaleriController;
 use App\Http\Controllers\InstitutionAthleteController;
+use App\Http\Controllers\PasswordResetController;
 
 
 /*
@@ -43,6 +47,16 @@ Route::get('/welcome', [LoginController::class, 'welcome_selection'])->name('log
 Route::get('/login', [LoginController::class, 'welcome_selection'])->name('login');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
+// Forgot Password Routes
+Route::get('/password/forgot', [PasswordResetController::class, 'showForgotForm'])->name('password.forgot');
+Route::post('/password/email', [PasswordResetController::class, 'sendResetLink'])->name('password.email');
+Route::get('/password/reset/{token}', [PasswordResetController::class, 'showResetForm'])->name('password.reset');
+Route::post('/password/reset', [PasswordResetController::class, 'resetPassword'])->name('password.update');
+
+// Simple Reset Password Routes (tanpa email)
+Route::get('/password/reset-simple', [PasswordResetController::class, 'showSimpleResetForm'])->name('password.simple');
+Route::post('/password/reset-simple', [PasswordResetController::class, 'simpleResetPassword'])->name('password.simple.update');
+
 /*
 |--------------------------------------------------------------------------
 | 2. AUTH (GUEST)
@@ -51,8 +65,8 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 Route::middleware('guest')->group(function () {
 
     Route::prefix('club')->name('club.')->group(function () {
-        Route::get('login', [ClubController::class, 'showLoginForm'])->name('club.login');
-        Route::post('login', [ClubController::class, 'loginProcess'])->name('club.login.process');
+        Route::get('login', [ClubController::class, 'showLoginForm'])->name('login');
+        Route::post('login', [ClubController::class, 'loginProcess'])->name('login.process');
         Route::get('register', [ClubController::class, 'showRegisterForm'])->name('register');
         Route::post('register', [ClubController::class, 'registerProcess'])->name('register.process');
     });
@@ -78,6 +92,8 @@ Route::middleware('guest')->group(function () {
 */
 Route::middleware('auth:super_admin')->prefix('super-admin')->name('super.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'superAdmin'])->name('dashboard');
+    Route::get('/audit-log', [SuperAdminController::class, 'viewAuditLog'])->name('audit.log');
+    Route::get('/export-audit', [SuperAdminController::class, 'exportAudit'])->name('export.audit');
     Route::get('/users', [SuperAdminController::class, 'manageUsers'])->name('users.index');
     Route::get('/athletes', [SuperAdminController::class, 'superAdminIndex'])->name('athletes.index');
     Route::get('/athletes/{id}/edit', [SuperAdminController::class, 'edit'])->name('athletes.edit');
@@ -93,17 +109,17 @@ Route::middleware('auth:super_admin')->prefix('super-admin')->name('super.')->gr
 
     });
 
-    Route::middleware(['auth:super_admin'])->prefix('institutions/management')->name('institutions.management.')->group(function() {
+    Route::prefix('institutions/management')->name('institutions.management.')->group(function() {
         Route::get('/', [SuperAdminController::class, 'index_institusion'])->name('index');
         Route::get('/create', [SuperAdminController::class, 'create_institusion'])->name('create');
-        Route::post('/', [SuperAdminController::class, 'store'])->name('store_institusion');
+        Route::post('/', [SuperAdminController::class, 'store_institusion'])->name('store_institusion');
         Route::get('/{institution}', [SuperAdminController::class, 'show_institusions'])->name('show');
         Route::get('/{institution}/edit', [SuperAdminController::class, 'edit_institusion'])->name('edit');
         Route::put('/{institution}', [SuperAdminController::class, 'update_institusion'])->name('update');
         Route::delete('/{institution}', [SuperAdminController::class, 'destroy_institusion'])->name('destroy');
     });
 
-    Route::middleware(['auth:super_admin'])->prefix('clubs/management')->name('clubs.management.')->group(function() {
+    Route::prefix('clubs/management')->name('clubs.management.')->group(function() {
         Route::get('/', [SuperAdminController::class, 'index_clubs'])->name('index');
         Route::get('/create', [SuperAdminController::class, 'create_clubs'])->name('create');
         Route::post('/', [SuperAdminController::class, 'store_clubs'])->name('store');
@@ -113,7 +129,7 @@ Route::middleware('auth:super_admin')->prefix('super-admin')->name('super.')->gr
         Route::delete('/{club}', [SuperAdminController::class, 'destroy_clubs'])->name('destroy');
     });
 
-    Route::middleware(['auth:super_admin'])->prefix('admins/management')->name('admins.management.')->group(function() {
+    Route::prefix('admins/management')->name('admins.management.')->group(function() {
         Route::get('/', [SuperAdminController::class, 'index_admin'])->name('index');
         Route::get('/create', [SuperAdminController::class, 'create_admin'])->name('create');
         Route::post('/', [SuperAdminController::class, 'store_admin'])->name('store');
@@ -123,6 +139,15 @@ Route::middleware('auth:super_admin')->prefix('super-admin')->name('super.')->gr
         Route::delete('/{admin}', [SuperAdminController::class, 'destroy_admin'])->name('destroy');
     
     });
+
+    Route::prefix('event')->name('event.')->group(function () {
+        Route::get('/', [EventController::class, 'index'])->name('index');
+        Route::get('/create', [EventController::class, 'create'])->name('create');
+        Route::post('/', [EventController::class, 'store'])->name('store');
+        Route::get('/{id}/edit', [EventController::class, 'edit'])->name('edit');
+        Route::put('/{id}', [EventController::class, 'update'])->name('update');
+        Route::delete('/{id}', [EventController::class, 'destroy'])->name('destroy');
+    });
 });
 
 /*
@@ -130,9 +155,14 @@ Route::middleware('auth:super_admin')->prefix('super-admin')->name('super.')->gr
 | 4. ADMIN 🤩
 |--------------------------------------------------------------------------
 */
-Route::middleware('auth:admin')->group(function () {
+Route::middleware('auth:admin')->prefix('admin')->name('admin.')->group(function () {
 
-    Route::get('/admin/dashboard', [DashboardController::class, 'admin'])->name('admin.dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'admin'])->name('dashboard');
+
+    // Admin Profile Routes
+    Route::get('/profile', [AdminProfileController::class, 'show'])->name('profile.show');
+    Route::get('/profile/edit', [AdminProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [AdminProfileController::class, 'update'])->name('profile.update');
 
     Route::prefix('event')->name('event.')->group(function () {
         Route::get('/', [EventController::class, 'index'])->name('index');
@@ -159,7 +189,11 @@ Route::middleware('auth:admin')->group(function () {
 |--------------------------------------------------------------------------
 */
 Route::middleware('auth:club')->prefix('club')->name('club.')->group(function () {
-    Route::get('/dashboard', [DashboardController::class, 'club'])->name('dashboard');
+    Route::get('/', [DashboardController::class, 'club'])->name('index');
+    
+    // Club Profile Routes
+    Route::get('/profile/edit', [ClubProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [ClubProfileController::class, 'update'])->name('profile.update');
     
     Route::prefix('athlete')->name('athlete.')->group(function () {
         Route::get('/', [AthleteController::class, 'index'])->name('index');
@@ -180,6 +214,11 @@ Route::middleware('auth:club')->prefix('club')->name('club.')->group(function ()
 */
 Route::middleware('auth:institution')->prefix('institution')->name('institution.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'institution'])->name('dashboard');
+    
+    // Institution Profile Routes
+    Route::get('/profile', [InstitutionProfileController::class, 'show'])->name('profile.show');
+    Route::get('/profile/edit', [InstitutionProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [InstitutionProfileController::class, 'update'])->name('profile.update');
     
     Route::prefix('athlete')->name('athlete.')->group(function () {
         Route::get('/', [InstitutionAthleteController::class, 'index'])->name('index');

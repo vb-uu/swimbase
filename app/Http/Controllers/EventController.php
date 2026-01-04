@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Event;
 use App\Models\Category;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 
 class EventController extends Controller
 {
@@ -24,33 +25,36 @@ class EventController extends Controller
      */
     public function create()
     {
-        $categories = Category::orderBy('nama_kategori')->get();
+        $categories = Category::orderBy('name')->get();
         return view('admin.event.create', compact('categories'));
     }
 
     /**
      * Menyimpan event baru
      */
-    public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'name'        => 'required|string|max:255',
-            'slug'        => 'required|string|unique:events,slug',
-            'category_id' => 'required|exists:categories,id',
-            'location'    => 'required|string',
-            'start_date'  => 'required|date',
-            'end_date'    => 'required|date|after_or_equal:start_date',
-            'description' => 'nullable|string',
-        ]);
+    public function store(Request $request){
+    $validated = $request->validate([
+        'name'        => 'required|string|max:255',
+        'slug'        => 'nullable|string|max:255|unique:events,slug', // ← nullable
+        'category_id' => 'required|exists:categories,id',
+        'location'    => 'required|string',
+        'start_date'  => 'required|date',
+        'end_date'    => 'required|date|after_or_equal:start_date',
+        'description' => 'nullable|string',
+    ]);
 
-        $data = $validated;
-        $data['organizer_id'] = Auth::id();
-        $data['status']       = 'upcoming';
+    $data = $validated;
+    
+    // Jika slug kosong, generate otomatis dari name
+    $data['slug'] = $validated['slug'] ?? Str::slug($validated['name']);
+    
+    $data['organizer_id'] = Auth::id();
+    $data['status']       = 'upcoming';
 
-        Event::create($data);
+    Event::create($data);
 
-        return redirect()->route('event.index')
-                        ->with('success', 'Event berhasil ditambahkan');
+    return redirect()->route('event.index')
+                    ->with('success', 'Event berhasil ditambahkan');
     }
 
     /**
@@ -58,8 +62,14 @@ class EventController extends Controller
      */
     public function edit($id)
     {
+        // Hanya Admin dan Super Admin yang bisa edit
+        $user = Auth::user();
+        if (!($user instanceof \App\Models\Admin || $user instanceof \App\Models\SuperAdmin)) {
+            abort(403, 'Unauthorized');
+        }
+
         $event = Event::findOrFail($id);
-        $categories = Category::orderBy('nama_kategori')->get();
+        $categories = Category::orderBy('name')->get();
         return view('admin.event.edit', compact('event', 'categories'));
     }
 
@@ -68,11 +78,16 @@ class EventController extends Controller
      */
     public function update(Request $request, $id)
     {
+        // Hanya Admin dan Super Admin yang bisa update
+        $user = Auth::user();
+        if (!($user instanceof \App\Models\Admin || $user instanceof \App\Models\SuperAdmin)) {
+            abort(403, 'Unauthorized');
+        }
+
         $event = Event::findOrFail($id);
 
         $validated = $request->validate([
             'name'        => 'required|string|max:255',
-            'slug'        => "required|string|unique:events,slug,$id",
             'category_id' => 'required|exists:categories,id',
             'location'    => 'required|string',
             'start_date'  => 'required|date',
@@ -101,6 +116,12 @@ class EventController extends Controller
      */
     public function destroy($id)
     {
+        // Hanya Admin dan Super Admin yang bisa hapus
+        $user = Auth::user();
+        if (!($user instanceof \App\Models\Admin || $user instanceof \App\Models\SuperAdmin)) {
+            abort(403, 'Unauthorized');
+        }
+
         Event::findOrFail($id)->delete();
 
         return redirect()->route('event.index')

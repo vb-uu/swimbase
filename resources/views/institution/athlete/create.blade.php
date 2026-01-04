@@ -1,14 +1,14 @@
 @extends('layouts.layout')
 
 @section('content')
-{{-- Tambahkan CSS Select2 agar dropdown terlihat bagus --}}
+
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <style>
-    /* Styling Custom agar Select2 mirip dengan Input Tailwind kamu */
+    
     .select2-container .select2-selection--single {
         height: 46px !important;
-        border: 1px solid #e5e7eb !important; /* gray-200 */
-        border-radius: 0.75rem !important; /* rounded-xl */
+        border: 1px solid #e5e7eb !important; 
+        border-radius: 0.75rem !important; 
         padding: 0.5rem 0.75rem !important;
         display: flex;
         align-items: center;
@@ -18,17 +18,17 @@
         right: 10px !important;
     }
     .select2-container--default .select2-selection--single .select2-selection__rendered {
-        color: #4b5563 !important; /* gray-600 */
-        padding-left: 2rem !important; /* space for icon */
+        color: #4b5563 !important; 
+        padding-left: 2rem !important; 
         font-size: 0.875rem !important;
     }
     .select2-container--focus .select2-selection--single {
-        border-color: #ef4444 !important; /* red-500 */
-        ring: 2px solid #fecaca !important; /* red-200 */
+        border-color: #ef4444 !important; 
+        ring: 2px solid #fecaca !important; 
     }
 </style>
 
-<div class="p-6">
+<div class="p-6 max-w-3xl mx-auto">
     
     {{-- Header Halaman --}}
     <div class="mb-6">
@@ -37,9 +37,9 @@
     </div>
 
     {{-- Form Container --}}
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden max-w-3xl">
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
         
-        {{-- Action mengarah ke route 'institution.athlete.store' --}}
+        
         <form action="{{ route('institution.athlete.store') }}" method="POST">
             @csrf
 
@@ -61,6 +61,30 @@
                         <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
                     @enderror
                 </div>
+                
+                {{-- Specialist/Gaya Utama --}}
+                <div class="space-y-2">
+                    <label for="specialist" class="text-sm font-semibold text-gray-700">Spesialisasi/Gaya Utama</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none z-10">
+                            <i class="fas fa-swimmer text-gray-400"></i>
+                        </div>
+                        <select name="specialist" id="specialist" 
+                                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition-all text-gray-600 bg-white appearance-none cursor-pointer">
+                            <option value="">Pilih Gaya Utama (Opsional)</option>
+                            <option value="Gaya Bebas" {{ old('specialist') == 'Gaya Bebas' ? 'selected' : '' }}>Gaya Bebas</option>
+                            <option value="Gaya Punggung" {{ old('specialist') == 'Gaya Punggung' ? 'selected' : '' }}>Gaya Punggung</option>
+                            <option value="Gaya Dada" {{ old('specialist') == 'Gaya Dada' ? 'selected' : '' }}>Gaya Dada</option>
+                            <option value="Gaya Kupu-kupu" {{ old('specialist') == 'Gaya Kupu-kupu' ? 'selected' : '' }}>Gaya Kupu-kupu</option>
+                        </select>
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                            <i class="fas fa-chevron-down text-gray-400 text-xs"></i>
+                        </div>
+                    </div>
+                    @error('specialist')
+                        <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
 
                 {{-- Input: Jenis Kelamin --}}
                 <div class="space-y-2">
@@ -73,8 +97,8 @@
                                 class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition-all text-gray-600 bg-white appearance-none cursor-pointer"
                                 required>
                             <option value="" disabled selected>Pilih Jenis Kelamin</option>
-                            <option value="male" {{ old('gender') == 'male' ? 'selected' : '' }}>Laki-laki (Putra)</option>
-                            <option value="female" {{ old('gender') == 'female' ? 'selected' : '' }}>Perempuan (Putri)</option>
+                            <option value="Putra" {{ old('gender') == 'Putra' ? 'selected' : '' }}>Laki-laki (Putra)</option>
+                            <option value="Putri" {{ old('gender') == 'Putri' ? 'selected' : '' }}>Perempuan (Putri)</option>
                         </select>
                         <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
                             <i class="fas fa-chevron-down text-gray-400 text-xs"></i>
@@ -91,7 +115,6 @@
                     {{-- AREA API: Tempat Lahir (Provinsi & Kota) --}}
                     <div class="space-y-4">
                         
-                        {{-- 1. Input Provinsi (Hanya Pembantu, tidak dikirim ke DB) --}}
                         <div class="space-y-2">
                             <label class="text-sm font-semibold text-gray-700">Provinsi</label>
                             <div class="relative">
@@ -152,7 +175,7 @@
 
             {{-- Footer Tombol --}}
             <div class="px-8 py-5 bg-gray-50 border-t border-gray-100 flex items-center justify-end gap-3">
-                {{-- PERBAIKAN: Route kembali ke institution.athlete.index --}}
+                
                 <a href="{{ route('institution.athlete.index') }}" 
                    class="px-5 py-2.5 rounded-xl text-sm font-medium text-gray-600 hover:bg-gray-200 transition-colors">
                     Batal
@@ -208,7 +231,7 @@
                     .then(regencies => {
                         let options = '<option value="">Pilih Kabupaten/Kota...</option>';
                         regencies.forEach(regency => {
-                            // Value adalah nama kota yang akan disimpan ke DB
+                            
                             options += `<option value="${regency.name}">${regency.name}</option>`;
                         });
                         kotaSelect.html(options).prop('disabled', false).trigger('change.select2');

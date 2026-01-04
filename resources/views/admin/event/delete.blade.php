@@ -105,7 +105,7 @@
                 <p>{{ $event->name }}</p>
 
                 <strong>Kategori:</strong>
-                <p>{{ $event->category->nama_kategori ?? '-' }}</p>
+                <p>{{ $event->category->name ?? '-' }}</p>
 
                 <strong>Tanggal:</strong>
                 <p>{{ $event->start_date->format('d-m-Y') }} s/d {{ $event->end_date->format('d-m-Y') }}</p>

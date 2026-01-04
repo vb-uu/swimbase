@@ -20,6 +20,8 @@ class Club extends Authenticatable
         'phone',        
         'email',       
         'password',
+        'logo_url',
+        'banner_url',
     ];
 
     protected $hidden = [

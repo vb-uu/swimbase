@@ -13,10 +13,9 @@ class Category extends Model
     protected $table = 'categories';
 
     protected $fillable = [
-        'kode',
-        'nama_kategori',
-        'batas_umur',
-        'gender',
+        'name',
+        'slug',
+        'description',
     ];
 
     protected $casts = [

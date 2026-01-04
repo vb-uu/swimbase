@@ -39,7 +39,7 @@
         }
 
         .welcome-text {
-            margin-left: 100px;
+            margin-left: 100px; color: #fff
         }
 
         .welcome-text h1 {
@@ -208,14 +208,14 @@
                 <label for="email">Email</label>
                 <div class="input-icon">
                     <img src="{{ asset('images/email-icon.png') }}" class="icon">
-                    <input id="email" name="email" type="email" placeholder="email@gmail.com" required>
+                    <input id="email" name="email" type="email" placeholder="Masukkan Email" required>
                 </div>
 
                 <!-- PASSWORD -->
                 <label for="password">Password</label>
                 <div class="input-icon">
                     <img src="{{ asset('images/lock-icon.png') }}" class="icon">
-                    <input id="password-field" type="password" name="password" placeholder="password">
+                    <input id="password-field" type="password" name="password" placeholder="Password">
 
                     <!-- icon mata -->
                     <button type="button" class="eye-btn" onclick="togglePassword()">
@@ -226,7 +226,7 @@
 
                 <div class="options">
                     <label><input type="checkbox"> Remember me</label>
-                    <a href="#" style="color:#2f98f4;">Forgot Password?</a>
+                    <a href="{{ route('password.simple') }}" style="color:#2f98f4;"></a>
                 </div>
 
 

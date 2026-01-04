@@ -13,7 +13,6 @@ class Event extends Model
 
     protected $fillable = [
         'name',
-        'slug',
         'location',
         'start_date',
         'end_date',

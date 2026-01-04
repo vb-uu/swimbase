@@ -1,4 +1,4 @@
-@extends('layouts.dashboard')
+@extends('layouts.layout')
 
 @section('content')
 {{-- Load CSS Select2 --}}
@@ -23,7 +23,7 @@
     }
 </style>
 
-<div class="p-6">
+<div class="p-6 max-w-3xl mx-auto">
     <div class="mb-6">
         <h2 class="text-2xl font-bold text-gray-800">Ajukan Perubahan Data</h2>
         <div class="flex items-center gap-2 mt-2 px-3 py-2 bg-yellow-50 text-yellow-700 rounded-lg text-sm border border-yellow-200">
@@ -32,7 +32,7 @@
         </div>
     </div>
 
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden max-w-3xl">
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
         
         {{-- UPDATE: Route diarahkan ke method 'submitUpdate' di Controller --}}
         <form action="{{ route('club.athlete.submit_update', $athlete->id) }}" method="POST">
@@ -108,17 +108,15 @@
                         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <i class="fas fa-swimmer text-gray-400"></i>
                         </div>
-                        {{-- Ubah name jadi 'swimming_category' --}}
-                        <select name="swimming_category" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 outline-none appearance-none bg-white">
-                            @php $cat = old('swimming_category', $athlete->swimming_category); @endphp
+                        {{-- Field name: specialist (sesuai Athletes table) --}}
+                        <select name="specialist" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 outline-none appearance-none bg-white">
+                            @php $specialist = old('specialist', $athlete->specialist); @endphp
                             
-                            <option value="Gaya Bebas (Freestyle)" {{ $cat == 'Gaya Bebas (Freestyle)' ? 'selected' : '' }}>Gaya Bebas (Freestyle)</option>
-                            <option value="Gaya Dada (Breaststroke)" {{ $cat == 'Gaya Dada (Breaststroke)' ? 'selected' : '' }}>Gaya Dada (Breaststroke)</option>
-                            <option value="Gaya Punggung (Backstroke)" {{ $cat == 'Gaya Punggung (Backstroke)' ? 'selected' : '' }}>Gaya Punggung (Backstroke)</option>
-                            <option value="Gaya Kupu-kupu (Butterfly)" {{ $cat == 'Gaya Kupu-kupu (Butterfly)' ? 'selected' : '' }}>Gaya Kupu-kupu (Butterfly)</option>
-                            <option value="Sprinter (Jarak Pendek)" {{ $cat == 'Sprinter (Jarak Pendek)' ? 'selected' : '' }}>Sprinter (Jarak Pendek)</option>
-                            <option value="Distance (Jarak Jauh)" {{ $cat == 'Distance (Jarak Jauh)' ? 'selected' : '' }}>Distance (Jarak Jauh)</option>
-                            <option value="Pemula / Fun Swim" {{ $cat == 'Pemula / Fun Swim' ? 'selected' : '' }}>Pemula / Fun Swim</option>
+                            <option value="">Pilih Gaya Utama (Opsional)</option>
+                            <option value="Gaya Bebas" {{ $specialist == 'Gaya Bebas' ? 'selected' : '' }}>Gaya Bebas</option>
+                            <option value="Gaya Punggung" {{ $specialist == 'Gaya Punggung' ? 'selected' : '' }}>Gaya Punggung</option>
+                            <option value="Gaya Dada" {{ $specialist == 'Gaya Dada' ? 'selected' : '' }}>Gaya Dada</option>
+                            <option value="Gaya Kupu-kupu" {{ $specialist == 'Gaya Kupu-kupu' ? 'selected' : '' }}>Gaya Kupu-kupu</option>
                         </select>
                         <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
                             <i class="fas fa-chevron-down text-gray-400 text-xs"></i>

@@ -14,8 +14,11 @@ return new class extends Migration
             // Relasi ke tabel athletes (bisa null jika ini pengajuan atlet baru yang belum punya ID)
             $table->foreignId('athlete_id')->nullable()->constrained('athletes')->onDelete('cascade');
             
-            // Relasi ke tabel clubs
-            $table->foreignId('club_id')->constrained('clubs')->onDelete('cascade');
+            // Relasi ke tabel clubs (nullable untuk institution submissions)
+            $table->foreignId('club_id')->nullable()->constrained('clubs')->onDelete('cascade');
+            
+            // Relasi ke tabel institutions (nullable untuk club submissions)
+            $table->foreignId('institution_id')->nullable()->constrained('institutions')->onDelete('cascade');
             
             $table->string('submission_type'); // Contoh: 'create', 'update', 'transfer'
             

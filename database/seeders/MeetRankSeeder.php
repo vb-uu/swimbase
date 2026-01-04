@@ -205,7 +205,7 @@ class MeetRankSeeder extends Seeder
                     [
                         'name' => $athleteName,
                         'birth_date' => $dob,
-                        'gender' => $gender,
+                        'gender' => $gender === 'male' ? 'male' : 'female',
                         'club_id' => $club->id
                     ]
                 );

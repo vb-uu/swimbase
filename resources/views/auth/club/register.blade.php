@@ -21,9 +21,9 @@
             display: flex; justify-content: space-between; align-items: center;
             height: calc(100% - 72px); padding: 0 4rem; position: relative; z-index: 1;
         }
-        .welcome-text { margin-left: 100px; max-width: 500px; }
+        .welcome-text { margin-left: 100px; max-width: 500px; color: #fff; }
         .welcome-text h1 { font-size: 3rem; font-weight: 900; margin-bottom: 0.5rem; line-height: 1.2; }
-        .welcome-text p { font-size: 1.25rem; color: #ddd; }
+        .welcome-text p { font-size: 1.25rem; color: #ffffff; }
 
         /* Login Box Styling */
         .login-box {
@@ -198,7 +198,7 @@
                         <div class="input-icon">
                             {{-- UPDATE: name="email" --}}
                             <input type="email" id="email" name="email" 
-                                   placeholder="email@club.com" 
+                                   placeholder="Masukkan Email" 
                                    value="{{ old('email') }}" required>
                         </div>
                         @error('email') <div class="error-msg">{{ $message }}</div> @enderror
@@ -210,7 +210,7 @@
                     <div>
                         <label for="password">Password</label>
                         <div class="input-icon with-icon"> 
-                            <input id="password-field" type="password" name="password" placeholder="Buat password minimal 6 karakter" required>
+                            <input id="password-field" type="password" name="password" placeholder="Password" required>
                             <button type="button" class="eye-btn" onclick="togglePassword('password-field', 'eye-icon-1')">
                                 <img id="eye-icon-1" src="{{ asset('images/eye-icon.png') }}">
                             </button>
@@ -224,7 +224,7 @@
                     <div>
                         <label for="password_confirmation">Ulangi Password</label>
                         <div class="input-icon with-icon"> 
-                            <input id="password-confirm-field" type="password" name="password_confirmation" placeholder="Ketik ulang password" required>
+                            <input id="password-confirm-field" type="password" name="password_confirmation" placeholder="Password" required>
                             <button type="button" class="eye-btn" onclick="togglePassword('password-confirm-field', 'eye-icon-2')">
                                 <img id="eye-icon-2" src="{{ asset('images/eye-icon.png') }}">
                             </button>

@@ -53,6 +53,7 @@
                     <tr class="bg-gray-50/50 text-gray-500 text-xs uppercase tracking-wider border-b border-gray-100">
                         <th class="px-6 py-4 font-semibold">Nama Atlet</th>
                         <th class="px-6 py-4 font-semibold">Jenis Kelamin</th>
+                        <th class="px-6 py-4 font-semibold">Gaya Spesialis</th>
                         <th class="px-6 py-4 font-semibold">Tempat Lahir</th>
                         <th class="px-6 py-4 font-semibold">Tanggal Lahir</th>
                         <th class="px-6 py-4 font-semibold text-right">Aksi</th>
@@ -79,9 +80,20 @@
 
                         {{-- Jenis Kelamin --}}
                         <td class="px-6 py-4">
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium {{ $athlete->gender == 'male' ? 'bg-blue-50 text-blue-700 border border-blue-100' : 'bg-pink-50 text-pink-700 border border-pink-100' }}">
-                                {{ $athlete->gender == 'male' ? '👦 Laki-laki' : '👧 Perempuan' }}
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium {{ $athlete->gender == 'Putra' ? 'bg-blue-50 text-blue-700 border border-blue-100' : 'bg-pink-50 text-pink-700 border border-pink-100' }}">
+                                {{ $athlete->gender == 'Putra' ? '👦 Laki-laki' : '👧 Perempuan' }}
                             </span>
+                        </td>
+
+                        {{-- Gaya Spesialis --}}
+                        <td class="px-6 py-4 text-gray-600">
+                            @if($athlete->specialist)
+                                <span class="inline-block bg-blue-50 text-blue-700 px-2.5 py-1 rounded-lg text-xs font-medium border border-blue-100">
+                                    {{ $athlete->specialist }}
+                                </span>
+                            @else
+                                <span class="text-gray-400 text-xs">-</span>
+                            @endif
                         </td>
 
                         {{-- Tempat Lahir --}}
@@ -119,7 +131,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="5" class="px-6 py-12 text-center text-gray-400">
+                        <td colspan="6" class="px-6 py-12 text-center text-gray-400">
                             <div class="flex flex-col items-center justify-center gap-3">
                                 <div class="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center text-gray-300">
                                     <i class="fas fa-swimmer text-3xl"></i>

@@ -10,9 +10,24 @@
             <h1 class="text-2xl font-bold text-slate-800">Manajemen Klub</h1>
             <p class="text-sm text-slate-500 mt-1">Kelola semua klub yang terdaftar dalam sistem.</p>
         </div>
-        <a href="{{ route('super.clubs.management.create') }}" class="px-5 py-2.5 bg-red-600 text-white rounded-lg hover:bg-red-700 font-bold text-sm transition-all flex items-center gap-2 w-fit">
+        <a href="{{ route('super.clubs.management.create') }}" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 font-bold text-sm transition-colors flex items-center gap-2 w-fit">
             <i class="fas fa-plus"></i> Tambah Klub
         </a>
+    </div>
+
+    {{-- Search Box --}}
+    <div class="bg-white rounded-3xl border border-gray-100 shadow-sm p-6">
+        <form action="{{ route('super.clubs.management.index') }}" method="GET" class="flex gap-3">
+            <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Cari klub berdasarkan nama, email, provinsi, atau kota..." class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent">
+            <button type="submit" class="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 font-bold transition-colors flex items-center gap-2">
+                <i class="fas fa-search"></i> Cari
+            </button>
+            @if($search)
+            <a href="{{ route('super.clubs.management.index') }}" class="px-6 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 font-bold transition-colors flex items-center gap-2">
+                <i class="fas fa-redo"></i> Reset
+            </a>
+            @endif
+        </form>
     </div>
 
     {{-- Alert Messages --}}
@@ -70,9 +85,6 @@
                             <div class="flex items-center justify-center gap-2">
                                 <a href="{{ route('super.clubs.management.show', $club->id) }}" class="px-3 py-1.5 bg-blue-50 text-blue-600 border border-blue-200 rounded-lg hover:bg-blue-100 font-bold text-xs transition-colors" title="Lihat">
                                     <i class="fas fa-eye"></i>
-                                </a>
-                                <a href="{{ route('super.clubs.management.edit', $club->id) }}" class="px-3 py-1.5 bg-amber-50 text-amber-600 border border-amber-200 rounded-lg hover:bg-amber-100 font-bold text-xs transition-colors" title="Edit">
-                                    <i class="fas fa-edit"></i>
                                 </a>
                                 <form action="{{ route('super.clubs.management.destroy', $club->id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Hapus klub ini?')">
                                     @csrf

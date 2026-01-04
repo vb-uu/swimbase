@@ -3,20 +3,22 @@
 @section('title', 'Tambah Event - Swim Base')
 
 @section('content')
-    @include('layouts.sidebar.sidebar')
-
     <style>
         .content-wrapper {
-            margin-left: 250px;
             padding: 30px;
             background: #f8f9fc;
             min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 50px;
         }
 
         .card {
             background: white;
             border-radius: 10px;
             padding: 30px;
+            width: 100%;
             max-width: 900px;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
@@ -142,20 +144,12 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="slug">Slug (URL-friendly)</label>
-                    <input type="text" id="slug" name="slug" value="{{ old('slug') }}" required>
-                    @error('slug')
-                        <div class="error-message">{{ $message }}</div>
-                    @enderror
-                </div>
-
-                <div class="form-group">
                     <label for="category_id">Kategori</label>
                     <select id="category_id" name="category_id" required>
                         <option value="">-- Pilih Kategori --</option>
                         @foreach ($categories as $category)
                             <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>
-                                {{ $category->nama_kategori }}
+                                {{ $category->name }}
                             </option>
                         @endforeach
                     </select>
@@ -200,7 +194,7 @@
 
                 <div class="btn-wrapper">
                     <a href="{{ route('event.index') }}" class="btn-cancel">Batal</a>
-                    <button type="submit" class="btn-save">Simpan Event</button>
+                    <button href="{{ route('event.store')}}" type="submit" class="btn-save">Simpan Event</button>
                 </div>
             </form>
         </div>

@@ -72,8 +72,8 @@ class AthleteController extends Controller
         // Statistik
         $total_athletes = Athlete::count();
         $total_clubs = \App\Models\club::count();
-        $total_male = Athlete::where('gender', 'male')->count();
-        $total_female = Athlete::where('gender', 'female')->count();
+        $total_male = Athlete::where('gender', 'Putra')->count();
+        $total_female = Athlete::where('gender', 'Putri')->count();
         $clubs = \App\Models\club::all();
         $institutions = \App\Models\Institution::all();
 
@@ -88,13 +88,14 @@ class AthleteController extends Controller
 
     // PROSES SIMPAN ATLET BARU
     public function store(Request $request)
-{
-    $validated = $request->validate([
-        'name'           => 'required|string|max:255',
-        'gender'         => 'required|in:male,female',
-        'place_of_birth' => 'required|string|max:255',
-        'birth_date'     => 'required|date|before:today',
-    ]);
+    {
+        $validated = $request->validate([
+            'name'           => 'required|string|max:255',
+            'gender'         => 'required|in:Putra,Putri',
+            'specialist'     => 'nullable|in:Gaya Bebas,Gaya Punggung,Gaya Dada,Gaya Kupu-kupu',
+            'place_of_birth' => 'required|string|max:255',
+            'birth_date'     => 'required|date|before:today',
+        ]);
 
     // CLUB login
     if (Auth::guard('club')->check()) {
@@ -156,6 +157,7 @@ class AthleteController extends Controller
             'name'              => 'required|string|max:255',
             'place_of_birth'    => 'required|string|max:255',
             'birth_date'        => 'required|date',
+            'specialist'        => 'nullable|in:Gaya Bebas,Gaya Punggung,Gaya Dada,Gaya Kupu-kupu',
             'reason'            => 'required|string', // Alasan kenapa diubah
         ]);
 

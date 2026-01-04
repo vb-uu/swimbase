@@ -36,18 +36,18 @@
         </p>
 
         {{-- DASHBOARD --}}
-        <a href="{{ route('home') }}"
+        <a href="http://127.0.0.1:8000/club"
            class="flex items-center px-4 py-3 text-sm rounded-xl group transition-all 
-           {{ request()->routeIs('dashboard_club') 
+           {{ request()->routeIs('club.index') 
                 ? 'bg-red-50 text-red-700 font-semibold shadow-sm ring-1 ring-red-100' 
                 : 'font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
             <i class="fas fa-th-large w-6 text-center 
-            {{ request()->routeIs('dashboard_club') ? 'text-red-600' : 'text-gray-400 group-hover:text-red-500' }}"></i>
+            {{ request()->routeIs('club.index') ? 'text-red-600' : 'text-gray-400 group-hover:text-red-500' }}"></i>
             Dashboard
         </a>
 
         {{-- PROFIL KLUB --}}
-        <a href="{{ route('club.dashboard') }}"
+        <a href="{{ route('club.index') }}"
            class="flex items-center px-4 py-3 text-sm rounded-xl group transition-all 
            {{ request()->routeIs('club.profile') 
                 ? 'bg-red-50 text-red-700 font-semibold shadow-sm ring-1 ring-red-100' 

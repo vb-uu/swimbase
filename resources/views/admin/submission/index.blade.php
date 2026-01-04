@@ -92,6 +92,8 @@
                                     <p class="text-sm font-semibold text-slate-700">
                                         @if($submission->club)
                                             <i class="fas fa-swimming-pool mr-2 text-blue-600"></i>{{ $submission->club->name }}
+                                        @elseif($submission->institution)
+                                            <i class="fas fa-school mr-2 text-orange-600"></i>{{ $submission->institution->name }}
                                         @elseif($submission->athlete->institution)
                                             <i class="fas fa-school mr-2 text-orange-600"></i>{{ $submission->athlete->institution->name }}
                                         @endif

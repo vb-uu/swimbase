@@ -1,16 +1,16 @@
 @extends('layouts.layout')
 
-@section('title', 'Login - Swim Base')
+@section('title', 'Masuk - Swim Base')
 
 @section('content')
 
     <!DOCTYPE html>
-    <html lang="en">
+    <html lang="id">
 
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>Swim Base Login</title>
+        <title>Swim Base - Masuk</title>
 
         <style>
             * {
@@ -155,23 +155,23 @@
 
         <div class="container">
             <div class="welcome-text">
-                <h1 >Welcome to Swim Base!</h1>
+                <h1 >Selamat Datang di Swim Base!</h1>
             </div>
 
             <div class="login-box">
-                <h2>LOGIN AS</h2>
+                <h2>MASUK SEBAGAI</h2>
 
                 <div class="selection-grid">
                     <a href="{{ route('institution.login') }}" class="selection-card">
                         <span class="icon">🎓</span>
-                        <h3>School / University</h3>
-                        <p>Student Account</p>
+                        <h3>Sekolah / Universitas</h3>
+                        <p>Akun Siswa</p>
                     </a>
 
-                    <a href="{{route('club.club.login')}}" class="selection-card">
+                    <a href="{{route('club.login')}}" class="selection-card">
                         <span class="icon">🏊</span>
-                        <h3>Club</h3>
-                        <p>Club Member</p>
+                        <h3>Klub</h3>
+                        <p>Anggota Klub</p>
                     </a>
 
                     <a href="{{route('admin.login')}}" class="selection-card">
@@ -183,7 +183,7 @@
                     <a href="{{route('superadmin.login') }}" class="selection-card">
                         <span class="icon">👑</span>
                         <h3>Super Admin</h3>
-                        <p>System Administrator</p>
+                        <p>Administrator Sistem</p>
                     </a>
                 </div>
             </div>

@@ -223,8 +223,8 @@
             <input type="text" name="search" placeholder="Cari nama atlet..." value="{{ request('search') }}" style="flex: 1; min-width: 200px;">
             <select name="gender" style="min-width: 150px;">
                 <option value="">Semua Gender</option>
-                <option value="male" {{ request('gender') === 'male' ? 'selected' : '' }}>Putra</option>
-                <option value="female" {{ request('gender') === 'female' ? 'selected' : '' }}>Putri</option>
+                <option value="Putra" {{ request('gender') === 'Putra' ? 'selected' : '' }}>Putra</option>
+                <option value="Putri" {{ request('gender') === 'Putri' ? 'selected' : '' }}>Putri</option>
             </select>
             <select name="club" style="min-width: 150px;">
                 <option value="">Semua Klub</option>
@@ -318,11 +318,25 @@
                                     </div>
                                 </div>
 
-                                {{-- Row 4: Gender --}}
-                                <div>
-                                    <span class="gender-badge {{ $athlete->gender === 'male' ? 'gender-male' : 'gender-female' }}" style="display: inline-block;">
-                                        {{ $athlete->gender === 'male' ? '👦 Laki-laki (Putra)' : '👧 Perempuan (Putri)' }}
-                                    </span>
+                                {{-- Row 4: Gender & Specialist --}}
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                    <div>
+                                        <span class="gender-badge {{ $athlete->gender === 'Putra' ? 'gender-male' : 'gender-female' }}" style="display: inline-block;">
+                                            {{ $athlete->gender === 'Putra' ? '👦 Putra' : '👧 Putri' }}
+                                        </span>
+                                    </div>
+                                    <div>
+                                        <div style="font-size: 12px; color: #999; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px;">Gaya Spesialis</div>
+                                        <div style="font-size: 14px; font-weight: 600; color: #555;">
+                                            @if($athlete->specialist)
+                                                <span style="display: inline-block; background: #e3f2fd; color: #1976d2; padding: 4px 8px; border-radius: 6px; font-size: 12px;">
+                                                    {{ $athlete->specialist }}
+                                                </span>
+                                            @else
+                                                <span style="color: #999;">-</span>
+                                            @endif
+                                        </div>
+                                    </div>
                                 </div>
                                 <div>
                                     <a href="{{ route('athlete.event.show', ['id' => $athlete->id]) }}" style="padding: 10px 40px; background: #667eea; color: white; text-decoration: none; border-radius: 8px; font-weight: 600; transition: 0.3s; display: inline-block;" onmouseover="this.style.background='#5568d3'" onmouseout="this.style.background='#667eea'">

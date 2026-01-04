@@ -125,7 +125,7 @@
         }
     </style>
 
-    <div class="content-wrapper">
+    <div class="flex-1">
 
         @if (session('success'))
             <div style="background: #d4edda; color: #155724; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
@@ -145,7 +145,6 @@
                             <th>Tanggal Mulai</th>
                             <th>Tanggal Selesai</th>
                             <th>Status</th>
-                            <th>Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -153,7 +152,7 @@
                             <tr>
                                 <td>{{ $index + 1 }}</td>
                                 <td><strong>{{ $event->name }}</strong></td>
-                                <td>{{ $event->category->nama_kategori ?? '-' }}</td>
+                                <td>{{ $event->category->name ?? '-' }}</td>
                                 <td>{{ $event->location }}</td>
                                 <td>{{ $event->start_date->format('d-m-Y') }}</td>
                                 <td>{{ $event->end_date->format('d-m-Y') }}</td>
@@ -163,10 +162,16 @@
                                     </span>
                                 </td>
                                 <td>
-                                    <div class="action-links">
-                                        <a href="{{ route('event.edit', $event->id) }}" class="btn-action btn-edit">Edit</a>
-                                        <a href="{{ route('event.destroy', $event->id) }}" class="btn-action btn-delete">Hapus</a>
-                                    </div>
+                                    @if(Auth::check() && (Auth::user() instanceof \App\Models\Admin || Auth::user() instanceof \App\Models\SuperAdmin))
+                                        <div class="action-links">
+                                            <a href="{{ route('event.edit', $event->id) }}" class="btn-action btn-edit">Edit</a>
+                                            <form action="{{ route('event.destroy', $event->id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Yakin ingin menghapus event ini?')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn-action btn-delete">Hapus</button>
+                                            </form>
+                                        </div>
+                                    @endif
                                 </td>
                             </tr>
                         @endforeach

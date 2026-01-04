@@ -20,6 +20,15 @@ class Institution extends Authenticatable
         'phone',    // Sebelumnya: kontak_seko_univ
         'email',    // Sebelumnya: email_resmi... (Harus unique)
         'password',
+        'city',
+        'province',
+        'banner',
+        'logo',
+        'profile_photo',
+    ];
+
+    protected $casts = [
+        'id' => 'int',
     ];
 
     public function athletes()

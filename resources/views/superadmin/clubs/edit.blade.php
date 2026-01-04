@@ -8,147 +8,115 @@
     <div class="flex items-center justify-between">
         <div>
             <h1 class="text-2xl font-bold text-slate-800">Edit Klub</h1>
-            <p class="text-sm text-slate-500 mt-1">Perbarui informasi klub: {{ $club->name }}</p>
+            <p class="text-sm text-slate-500 mt-1">{{ $club->name }}</p>
         </div>
         <a href="{{ route('super.clubs.management.index') }}" class="px-4 py-2 bg-gray-100 text-gray-600 rounded-lg hover:bg-gray-200 font-bold text-sm transition-colors flex items-center gap-2">
             <i class="fas fa-arrow-left"></i> Kembali
         </a>
     </div>
 
-    {{-- Form Card --}}
     <div class="bg-white rounded-3xl border border-gray-100 shadow-sm p-8">
-        
-        {{-- Error Messages --}}
-        @if ($errors->any())
-        <div class="bg-red-50 border border-red-200 rounded-xl p-4 mb-6">
-            <div class="flex gap-3">
-                <i class="fas fa-exclamation-circle text-red-500 mt-0.5"></i>
-                <div>
-                    <h4 class="font-bold text-red-700">Validasi Error</h4>
-                    <ul class="text-sm text-red-600 mt-2 list-disc list-inside">
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            </div>
-        </div>
-        @endif
-
-        <form action="{{ route('super.clubs.management.update', $club->id) }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+        <form action="{{ route('super.clubs.management.update', $club->id) }}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')
 
-            {{-- Nama Klub --}}
-            <div>
-                <label class="block text-sm font-bold text-slate-700 mb-2">
-                    <i class="fas fa-building text-red-600 mr-1"></i> Nama Klub <span class="text-red-600">*</span>
-                </label>
-                <input type="text" name="name" value="{{ old('name', $club->name) }}" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200">
-            </div>
-
-            {{-- Lokasi (3 Kolom) --}}
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div>
-                    <label class="block text-sm font-bold text-slate-700 mb-2">
-                        <i class="fas fa-map-pin text-red-600 mr-1"></i> Provinsi <span class="text-red-600">*</span>
-                    </label>
-                    <input type="text" name="province" value="{{ old('province', $club->province) }}" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Nama Klub -->
+                <div class="lg:col-span-2">
+                    <label for="name" class="block text-sm font-bold text-slate-700 mb-2">Nama Klub <span class="text-red-500">*</span></label>
+                    <input type="text" id="name" name="name" value="{{ old('name', $club->name) }}" placeholder="Masukkan nama klub" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent @error('name') border-red-500 @enderror">
+                    @error('name')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
                 </div>
 
+                <!-- Email -->
                 <div>
-                    <label class="block text-sm font-bold text-slate-700 mb-2">
-                        <i class="fas fa-city text-red-600 mr-1"></i> Kota/Kabupaten <span class="text-red-600">*</span>
-                    </label>
-                    <input type="text" name="city" value="{{ old('city', $club->city) }}" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200">
+                    <label for="email" class="block text-sm font-bold text-slate-700 mb-2">Email <span class="text-red-500">*</span></label>
+                    <input type="email" id="email" name="email" value="{{ old('email', $club->email) }}" placeholder="Masukkan email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent @error('email') border-red-500 @enderror">
+                    @error('email')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
                 </div>
 
+                <!-- Telepon -->
                 <div>
-                    <label class="block text-sm font-bold text-slate-700 mb-2">
-                        <i class="fas fa-envelope text-red-600 mr-1"></i> Email <span class="text-red-600">*</span>
-                    </label>
-                    <input type="email" name="email" value="{{ old('email', $club->email) }}" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200">
+                    <label for="phone" class="block text-sm font-bold text-slate-700 mb-2">Nomor Telepon <span class="text-red-500">*</span></label>
+                    <input type="tel" id="phone" name="phone" value="{{ old('phone', $club->phone) }}" placeholder="Masukkan nomor telepon" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent @error('phone') border-red-500 @enderror">
+                    @error('phone')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
                 </div>
-            </div>
 
-            {{-- Alamat --}}
-            <div>
-                <label class="block text-sm font-bold text-slate-700 mb-2">
-                    <i class="fas fa-map text-red-600 mr-1"></i> Alamat Lengkap <span class="text-red-600">*</span>
-                </label>
-                <textarea name="address" required rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200">{{ old('address', $club->address) }}</textarea>
-            </div>
-
-            {{-- Phone --}}
-            <div>
-                <label class="block text-sm font-bold text-slate-700 mb-2">
-                    <i class="fas fa-phone text-red-600 mr-1"></i> Nomor Telepon <span class="text-red-600">*</span>
-                </label>
-                <input type="text" name="phone" value="{{ old('phone', $club->phone) }}" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200">
-            </div>
-
-            {{-- Password (Optional) --}}
-            <div>
-                <label class="block text-sm font-bold text-slate-700 mb-2">
-                    <i class="fas fa-lock text-red-600 mr-1"></i> Password Baru
-                </label>
-                <input type="password" name="password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200" placeholder="Kosongkan jika tidak ingin mengubah">
-                <p class="text-xs text-gray-500 mt-1">Minimal 6 karakter jika diisi</p>
-            </div>
-
-            {{-- Confirm Password --}}
-            @if (old('password'))
-            <div>
-                <label class="block text-sm font-bold text-slate-700 mb-2">
-                    <i class="fas fa-check-circle text-red-600 mr-1"></i> Konfirmasi Password
-                </label>
-                <input type="password" name="password_confirmation" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200" placeholder="Ulangi password">
-            </div>
-            @endif
-
-            {{-- Logo & Banner (2 Kolom) --}}
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {{-- Logo --}}
+                <!-- Provinsi -->
                 <div>
-                    <label class="block text-sm font-bold text-slate-700 mb-2">
-                        <i class="fas fa-image text-red-600 mr-1"></i> Logo Klub
-                    </label>
+                    <label for="province" class="block text-sm font-bold text-slate-700 mb-2">Provinsi <span class="text-red-500">*</span></label>
+                    <input type="text" id="province" name="province" value="{{ old('province', $club->province) }}" placeholder="Masukkan provinsi" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent @error('province') border-red-500 @enderror">
+                    @error('province')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Kota -->
+                <div>
+                    <label for="city" class="block text-sm font-bold text-slate-700 mb-2">Kota <span class="text-red-500">*</span></label>
+                    <input type="text" id="city" name="city" value="{{ old('city', $club->city) }}" placeholder="Masukkan kota" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent @error('city') border-red-500 @enderror">
+                    @error('city')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Alamat -->
+                <div class="lg:col-span-2">
+                    <label for="address" class="block text-sm font-bold text-slate-700 mb-2">Alamat <span class="text-red-500">*</span></label>
+                    <textarea id="address" name="address" rows="3" placeholder="Masukkan alamat lengkap" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent @error('address') border-red-500 @enderror">{{ old('address', $club->address) }}</textarea>
+                    @error('address')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Logo -->
+                <div>
+                    <label for="logo" class="block text-sm font-bold text-slate-700 mb-2">Logo</label>
                     @if($club->logo_url)
-                        <div class="mb-3 p-3 bg-gray-50 rounded-lg flex items-center gap-3">
-                            <img src="{{ asset('storage/'.$club->logo_url) }}" alt="Logo" class="w-12 h-12 rounded-lg object-cover">
-                            <span class="text-sm text-gray-600">Logo saat ini</span>
+                        <div class="mb-3">
+                            <img src="{{ asset('storage/' . $club->logo_url) }}" alt="Logo" class="w-20 h-20 rounded-lg object-cover">
                         </div>
                     @endif
-                    <input type="file" name="logo" accept="image/*" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200">
-                    <p class="text-xs text-gray-500 mt-1">Format: JPEG, PNG, JPG | Ukuran max: 2MB</p>
+                    <input type="file" id="logo" name="logo" accept="image/*" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent @error('logo') border-red-500 @enderror">
+                    <p class="text-xs text-gray-500 mt-1">Max 2MB. Format: JPG, PNG</p>
+                    @error('logo')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
                 </div>
 
-                {{-- Banner --}}
+                <!-- Password (Opsional) -->
                 <div>
-                    <label class="block text-sm font-bold text-slate-700 mb-2">
-                        <i class="fas fa-rectangle-landscape text-red-600 mr-1"></i> Banner Klub
-                    </label>
-                    @if($club->banner_url)
-                        <div class="mb-3 p-3 bg-gray-50 rounded-lg">
-                            <img src="{{ asset('storage/'.$club->banner_url) }}" alt="Banner" class="w-full h-20 rounded-lg object-cover">
-                            <p class="text-sm text-gray-600 mt-2">Banner saat ini</p>
-                        </div>
-                    @endif
-                    <input type="file" name="banner" accept="image/*" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200">
-                    <p class="text-xs text-gray-500 mt-1">Format: JPEG, PNG, JPG | Ukuran max: 5MB</p>
+                    <label for="password" class="block text-sm font-bold text-slate-700 mb-2">Password Baru (Kosongkan jika tidak ingin diubah)</label>
+                    <input type="password" id="password" name="password" placeholder="Password" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent @error('password') border-red-500 @enderror">
+                    @error('password')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Konfirmasi Password -->
+                <div>
+                    <label for="password_confirmation" class="block text-sm font-bold text-slate-700 mb-2">Konfirmasi Password</label>
+                    <input type="password" id="password_confirmation" name="password_confirmation" placeholder="Password" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
                 </div>
             </div>
 
-            {{-- Buttons --}}
-            <div class="flex gap-3 justify-end pt-4 border-t border-gray-100">
-                <a href="{{ route('super.clubs.management.index') }}" class="px-6 py-2.5 bg-gray-100 text-gray-600 rounded-lg hover:bg-gray-200 font-bold text-sm transition-colors">
+            <!-- Tombol -->
+            <div class="flex gap-3 mt-8">
+                <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-bold text-sm transition-colors flex items-center gap-2">
+                    <i class="fas fa-save"></i> Simpan Perubahan
+                </button>
+                <a href="{{ route('super.clubs.management.index') }}" class="px-6 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 font-bold text-sm transition-colors">
                     Batal
                 </a>
-                <button type="submit" class="px-6 py-2.5 bg-amber-600 text-white rounded-lg hover:bg-amber-700 font-bold text-sm transition-colors flex items-center gap-2">
-                    <i class="fas fa-save"></i> Perbarui Klub
-                </button>
             </div>
         </form>
     </div>
 </div>
+
 @endsection

@@ -51,7 +51,7 @@
                 <label class="block text-sm font-bold text-slate-700 mb-2">
                     <i class="fas fa-envelope text-red-600 mr-1"></i> Email <span class="text-red-600">*</span>
                 </label>
-                <input type="email" name="email" value="{{ old('email') }}" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200" placeholder="admin@example.com">
+                <input type="email" name="email" value="{{ old('email') }}" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200" placeholder="Masukkan Email">
             </div>
 
             {{-- Password --}}

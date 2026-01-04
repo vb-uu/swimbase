@@ -16,7 +16,7 @@ class Admin extends Authenticatable
         'name',
         'email',
         'password',
-        // Tambah kolom lain jika perlu, misal 'phone'
+        'profile_photo_path',
     ];
 
     protected $hidden = [

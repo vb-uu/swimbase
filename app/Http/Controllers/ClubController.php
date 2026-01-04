@@ -43,7 +43,7 @@ class ClubController extends Controller
             $club = Auth::guard('club')->user();
             // session(['club_name' => $club->name]); 
 
-            return redirect()->route('club.dashboard')->with('success', 'Login successful! Welcome back.');
+            return redirect()->route('club.index')->with('success', 'Login successful! Welcome back.');
         }
 
         // 3. Jika Gagal
@@ -90,7 +90,7 @@ class ClubController extends Controller
         ]);
 
         // 3. Redirect ke halaman Login
-        return redirect()->route('club.club.login')->with('success', 'Registration successful. Please login.');
+        return redirect()->route('club.login')->with('success', 'Registration successful. Please login.');
     }
 
     /**
@@ -115,6 +115,6 @@ class ClubController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('club.club.login')->with('success', 'You have been logged out.');
+        return redirect()->route('club.login')->with('success', 'You have been logged out.');
     }
 }
